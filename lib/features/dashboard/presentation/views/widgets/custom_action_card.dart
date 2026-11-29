@@ -54,7 +54,12 @@ class CustomActionCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   subTitle,
-                  style: TextStyle(fontSize: 15, color: Color(0xff64748B)),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: context.colors.textHint,
+                  ),
                 ),
               ],
             ),

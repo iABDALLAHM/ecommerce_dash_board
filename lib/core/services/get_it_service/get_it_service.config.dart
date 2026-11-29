@@ -11,6 +11,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
+import 'package:ecommerce_dash_board/core/cubits/change_theme_cubit/change_theme_cubit.dart'
+    as _i993;
 import 'package:ecommerce_dash_board/core/cubits/get_user_data_cubit/get_user_data_cubit.dart'
     as _i643;
 import 'package:ecommerce_dash_board/core/modules/register_module.dart'
@@ -100,6 +102,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final registerModule = _$RegisterModule();
+    gh.factory<_i993.ChangeThemeCubit>(() => _i993.ChangeThemeCubit());
     gh.singleton<_i974.FirebaseFirestore>(
       () => registerModule.firebaseFirestore,
     );

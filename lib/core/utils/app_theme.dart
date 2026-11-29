@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/constants.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -5,7 +6,7 @@ abstract class AppTheme {
   static const _seedColor = Color(0xFF059669);
 
   static final ThemeData lightTheme = ThemeData(
-    fontFamily: "Cairo",
+    fontFamily: kFontFamily,
     colorScheme: ColorScheme.fromSeed(
       brightness: Brightness.light,
       seedColor: _seedColor,
@@ -29,7 +30,7 @@ abstract class AppTheme {
   );
 
   static final ThemeData darkTheme = ThemeData(
-    fontFamily: "Cairo",
+    fontFamily: kFontFamily,
     colorScheme: ColorScheme.fromSeed(
       brightness: Brightness.dark,
       seedColor: _seedColor,

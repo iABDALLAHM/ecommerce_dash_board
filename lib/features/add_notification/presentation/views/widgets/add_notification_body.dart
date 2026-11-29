@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_text_form_field.dart';
 import 'package:ecommerce_dash_board/features/add_notification/presentation/views/widgets/get_notification_image.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -55,8 +56,8 @@ class _AddNotificationBodyState extends State<AddNotificationBody> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                   ),
-                  backgroundColor: Color(0xff059669),
-                  foregroundColor: Colors.white,
+                  backgroundColor: context.colorScheme.primary,
+                  foregroundColor: context.colorScheme.onPrimary,
                 ),
                 onPressed: () {},
                 label: Text(LocaleKeys.addNotification_sendButton.tr()),

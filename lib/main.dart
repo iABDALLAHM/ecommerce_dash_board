@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_dash_board/constants.dart';
+import 'package:ecommerce_dash_board/core/cubits/change_theme_cubit/change_theme_cubit.dart';
+import 'package:ecommerce_dash_board/core/cubits/change_theme_cubit/change_theme_state.dart';
 import 'package:ecommerce_dash_board/core/services/get_it_service/get_it_service.dart';
 import 'package:ecommerce_dash_board/core/utils/app_routes.dart';
 import 'package:ecommerce_dash_board/core/utils/app_theme.dart';
@@ -34,15 +36,26 @@ class EcommerceDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.dark,
-      routerConfig: AppRoutes.router,
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
+    return BlocProvider(
+      create: (context) => ChangeThemeCubit(),
+      child: Builder(
+        builder: (context) {
+          return BlocBuilder<ChangeThemeCubit, ChangeThemeState>(
+            builder: (context, state) {
+              return MaterialApp.router(
+                theme: AppTheme.lightTheme,
+                darkTheme: AppTheme.darkTheme,
+                themeMode: state.currentTheme,
+                routerConfig: AppRoutes.router,
+                debugShowCheckedModeBanner: false,
+                localizationsDelegates: context.localizationDelegates,
+                supportedLocales: context.supportedLocales,
+                locale: context.locale,
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

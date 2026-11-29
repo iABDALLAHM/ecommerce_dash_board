@@ -6,3 +6,5 @@ const String kBucketName = "Products_images";
 const String kDefaultUserImageUrl =
     "https://kwelzeitzjlcpiofdwpc.supabase.co/storage/v1/object/public/Products_images/default_user_image/default_image_user.png";
 const kUserId = "userId";
+
+const String kFontFamily = "Cairo";

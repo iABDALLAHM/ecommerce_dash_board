@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_state.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -18,9 +19,9 @@ class GetNotificationImage extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 30, vertical: 30),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Color(0xffF8FAFC),
+        color: context.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Color(0xffCBD5E1), width: 2),
+        border: Border.all(color: context.colors.primaryBorder, width: 2),
       ),
       child: BlocBuilder<GetImageCubit, GetImageState>(
         builder: (context, state) {
@@ -58,14 +59,17 @@ class GetNotificationImage extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(Icons.image_outlined, color: Color(0xff94A3B8)),
+                  child: Icon(
+                    Icons.image_outlined,
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 LocaleKeys.addNotification_selectImage.tr(),
                 style: AppStyles.textStyle13Bold.copyWith(
-                  color: Color(0xff64748B),
+                  color: context.colorScheme.onSurfaceVariant,
                 ),
               ),
             ],

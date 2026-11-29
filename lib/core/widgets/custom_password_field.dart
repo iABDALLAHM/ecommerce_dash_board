@@ -60,8 +60,10 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
         focusedBorder: buildOutlineInputBorder(
           color: context.colorScheme.outlineVariant,
         ),
-        errorBorder: buildOutlineInputBorder(color: Colors.red),
-        focusedErrorBorder: buildOutlineInputBorder(color: Colors.red),
+        errorBorder: buildOutlineInputBorder(color: context.colorScheme.error),
+        focusedErrorBorder: buildOutlineInputBorder(
+          color: context.colorScheme.error,
+        ),
       ),
     );
   }

@@ -158,7 +158,7 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 10),
 
                     CustomActionCard(
-                      color: context.colors.shipped.base,
+                      color: context.colors.ordersIconBg,
                       iconColor: context.colors.shipped.text,
                       title: LocaleKeys.dashboard_actions_manageOrders.tr(),
                       subTitle: LocaleKeys
@@ -172,7 +172,7 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 10),
 
                     CustomActionCard(
-                      color: context.colors.pending.border,
+                      color: context.colors.featuredIconBg,
                       iconColor: context.colors.pending.text,
                       title: LocaleKeys.dashboard_actions_featuredProducts.tr(),
                       subTitle: LocaleKeys
@@ -186,7 +186,7 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 10),
 
                     CustomActionCard(
-                      color: context.colors.notification.base,
+                      color: context.colors.notificationsIconBg,
                       iconColor: context.colors.notification.text,
                       title: LocaleKeys.dashboard_actions_sendNotification.tr(),
                       subTitle: LocaleKeys

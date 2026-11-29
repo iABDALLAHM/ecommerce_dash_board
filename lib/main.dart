@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_dash_board/constants.dart';
 import 'package:ecommerce_dash_board/core/services/get_it_service/get_it_service.dart';
 import 'package:ecommerce_dash_board/core/utils/app_routes.dart';
+import 'package:ecommerce_dash_board/core/utils/app_theme.dart';
 import 'package:ecommerce_dash_board/firebase_options.dart';
 import 'package:ecommerce_dash_board/generated/codegen_loader.g.dart';
 import 'package:ecommerce_dash_board/simple_bloc_observer.dart';
@@ -34,10 +35,9 @@ class EcommerceDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      theme: ThemeData(
-        fontFamily: "Cairo",
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
-      ),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.dark,
       routerConfig: AppRoutes.router,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: context.localizationDelegates,

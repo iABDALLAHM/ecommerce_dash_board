@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_password_field.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_text_form_field.dart';
@@ -25,10 +26,9 @@ class _LoginCardState extends State<LoginCard> {
     return Container(
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
-        boxShadow: [BoxShadow(blurRadius: .5, color: Colors.grey)],
         borderRadius: BorderRadius.circular(24),
-        color: Colors.white,
-        border: Border.all(color: Color(0xffE2E8F0), width: 2),
+        color: context.colorScheme.surfaceContainerLowest,
+        border: Border.all(color: context.colorScheme.outlineVariant, width: 1),
       ),
       child: Form(
         key: formKey,
@@ -46,7 +46,10 @@ class _LoginCardState extends State<LoginCard> {
               onSaved: (value) {
                 email = value ?? "";
               },
-              prefixIcon: Icon(Icons.email, color: Color(0xff64748B)),
+              prefixIcon: Icon(
+                Icons.email,
+                color: context.colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 15),
             Text(
@@ -67,7 +70,7 @@ class _LoginCardState extends State<LoginCard> {
                   onPressed: () {},
                   child: Text(
                     LocaleKeys.login_forgotPassword.tr(),
-                    style: TextStyle(color: Color(0xff059669)),
+                    style: TextStyle(color: context.colorScheme.primary),
                   ),
                 ),
               ],
@@ -78,8 +81,8 @@ class _LoginCardState extends State<LoginCard> {
               height: 50,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xff059669),
-                  foregroundColor: Colors.white,
+                  backgroundColor: context.colorScheme.primary,
+                  foregroundColor: context.colorScheme.onPrimary,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),

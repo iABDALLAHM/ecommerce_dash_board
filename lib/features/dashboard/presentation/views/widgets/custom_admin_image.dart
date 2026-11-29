@@ -15,7 +15,7 @@ class CustomAdminImage extends StatelessWidget {
         color: Color(0xffE2E8F0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15),
-          side: BorderSide(color: AppColors.primaryColor, width: 3),
+          side: BorderSide( width: 3),
         ),
       ),
       child: BlocBuilder<GetUserDataCubit, GetUserDataState>(

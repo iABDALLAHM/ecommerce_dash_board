@@ -1,0 +1,54 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
+import 'package:flutter/material.dart';
+
+abstract class AppTheme {
+  static const _seedColor = Color(0xFF059669);
+
+  static final ThemeData lightTheme = ThemeData(
+    fontFamily: "Cairo",
+    colorScheme: ColorScheme.fromSeed(
+      brightness: Brightness.light,
+      seedColor: _seedColor,
+      primary: Color(0xff059669),
+      onPrimary: Color(0xffFFFFFF),
+      primaryContainer: Color(0xffD1FAE5),
+      onPrimaryContainer: Color(0xFF065F46),
+      surface: Color(0xffF8FAFC),
+      surfaceContainerLowest: Color(0xffFFFFFF),
+      surfaceContainer: Color(0xffF1F5F9),
+      onSurface: Color(0xff0F172A),
+      onSurfaceVariant: Color(0xff64748B),
+      outline: Color(0xffCBD5E1),
+      outlineVariant: Color(0xffE2E8F0),
+      error: Color(0xffF43F5E),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFF1F2),
+      onErrorContainer: Color(0xFFE11D48),
+    ),
+    extensions: [AppColors.light],
+  );
+
+  static final ThemeData darkTheme = ThemeData(
+    fontFamily: "Cairo",
+    colorScheme: ColorScheme.fromSeed(
+      brightness: Brightness.dark,
+      seedColor: _seedColor,
+      primary: Color(0xff059669),
+      onPrimary: Color(0xffFFFFFF),
+      primaryContainer: Color(0xff064E3B),
+      onPrimaryContainer: Color(0xFF34D399),
+      surface: Color(0xff0F172A),
+      surfaceContainerLowest: Color(0xff1E293B),
+      surfaceContainer: Color(0xff1E293B),
+      onSurface: Color(0xffF8FAFC),
+      onSurfaceVariant: Color(0xff94A3B8),
+      outline: Color(0xff475569),
+      outlineVariant: Color(0xff334155),
+      error: Color(0xffF43F5E),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0x1AF43F5E),
+      onErrorContainer: Color(0xFFFB7185),
+    ),
+    extensions: [AppColors.dark],
+  );
+}

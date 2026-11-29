@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomDarkModeButton extends StatelessWidget {
@@ -11,13 +12,16 @@ class CustomDarkModeButton extends StatelessWidget {
         margin: EdgeInsetsDirectional.only(end: 5),
         padding: EdgeInsets.all(11),
         decoration: ShapeDecoration(
-          color: Color(0xffF1F5F9),
+          color: context.colorScheme.surfaceContainer,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
-            side: BorderSide(color: Color(0xffE2E8F0)),
+            side: BorderSide(color: context.colorScheme.outlineVariant),
           ),
         ),
-        child: Icon(Icons.dark_mode_rounded),
+        child: Icon(
+          Icons.dark_mode_rounded,
+          color: context.colorScheme.onSurfaceVariant,
+        ),
       ),
     );
   }

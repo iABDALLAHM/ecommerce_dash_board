@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -34,22 +35,29 @@ class CustomTextFormField extends StatelessWidget {
         prefixIcon: prefixIcon,
         errorStyle: TextStyle(fontSize: 0),
         filled: true,
-        fillColor: Color(0xffF9FAFA),
+        fillColor: context.colorScheme.surfaceContainerLowest,
         hintText: hintText,
-        hintStyle: AppStyles.textStyle13Bold.copyWith(color: Color(0xff949D9E)),
-        border: buildOutlineInputBorder(),
-        enabledBorder: buildOutlineInputBorder(),
-        focusedBorder: buildOutlineInputBorder(),
+        hintStyle: AppStyles.textStyle13Bold.copyWith(
+          color: context.colorScheme.onSurfaceVariant,
+        ),
+        border: buildOutlineInputBorder(
+          color: context.colorScheme.outlineVariant,
+        ),
+        enabledBorder: buildOutlineInputBorder(
+          color: context.colorScheme.outlineVariant,
+        ),
+        focusedBorder: buildOutlineInputBorder(
+          color: context.colorScheme.outlineVariant,
+        ),
         errorBorder: buildOutlineInputBorder(color: Colors.red),
         focusedErrorBorder: buildOutlineInputBorder(color: Colors.red),
       ),
     );
   }
 
-  OutlineInputBorder buildOutlineInputBorder({
-    Color color = const Color(0xffE6E9EA),
-  }) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(15),
-    borderSide: BorderSide(color: color, width: 1),
-  );
+  OutlineInputBorder buildOutlineInputBorder({required Color color}) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+        borderSide: BorderSide(color: color, width: 1),
+      );
 }

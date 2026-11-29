@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -26,32 +27,48 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
       decoration: InputDecoration(
         errorStyle: TextStyle(fontSize: 0),
         filled: true,
-        fillColor: Color(0xffF9FAFA),
-        prefixIcon: Icon(Icons.lock, color: Color(0xff64748B)),
+        fillColor: context.colorScheme.surfaceContainerLowest,
+        prefixIcon: Icon(
+          Icons.lock,
+          color: context.colorScheme.onSurfaceVariant,
+        ),
         suffixIcon: GestureDetector(
           onTap: () {
             isVisible = !isVisible;
             setState(() {});
           },
           child: isVisible
-              ? Icon(Icons.visibility_off, color: Color(0xffC9CECF))
-              : Icon(Icons.remove_red_eye, color: Color(0xffC9CECF)),
+              ? Icon(
+                  Icons.visibility_off,
+                  color: context.colorScheme.onSurfaceVariant,
+                )
+              : Icon(
+                  Icons.remove_red_eye,
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
         ),
         hintText: "••••••••",
-        hintStyle: AppStyles.textStyle13Bold.copyWith(color: Color(0xff949D9E)),
-        border: buildOutlineInputBorder(),
-        enabledBorder: buildOutlineInputBorder(),
-        focusedBorder: buildOutlineInputBorder(),
+        hintStyle: AppStyles.textStyle13Bold.copyWith(
+          color: context.colorScheme.onSurfaceVariant,
+        ),
+        border: buildOutlineInputBorder(
+          color: context.colorScheme.outlineVariant,
+        ),
+        enabledBorder: buildOutlineInputBorder(
+          color: context.colorScheme.outlineVariant,
+        ),
+        focusedBorder: buildOutlineInputBorder(
+          color: context.colorScheme.outlineVariant,
+        ),
         errorBorder: buildOutlineInputBorder(color: Colors.red),
         focusedErrorBorder: buildOutlineInputBorder(color: Colors.red),
       ),
     );
   }
 
-  OutlineInputBorder buildOutlineInputBorder({
-    Color color = const Color(0xffE6E9EA),
-  }) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(15),
-    borderSide: BorderSide(color: color, width: 1),
-  );
+  OutlineInputBorder buildOutlineInputBorder({required Color color}) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(15),
+        borderSide: BorderSide(color: color, width: 1),
+      );
 }

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_state.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -17,8 +18,9 @@ class GetFeaturedProductImage extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 30, vertical: 40),
       width: double.infinity,
       decoration: BoxDecoration(
+        color: context.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Color(0xff6EE7B7), width: 2),
+        border: Border.all(color: context.colors.primaryBorder, width: 2),
       ),
       child: BlocBuilder<GetImageCubit, GetImageState>(
         builder: (context, state) {
@@ -54,12 +56,12 @@ class GetFeaturedProductImage extends StatelessWidget {
                 child: Container(
                   padding: EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Color(0xffD1FAE5),
+                    color: context.colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     Icons.cloud_upload_outlined,
-                    color: Color(0xff047857),
+                    color: context.colorScheme.primary,
                   ),
                 ),
               ),
@@ -73,7 +75,7 @@ class GetFeaturedProductImage extends StatelessWidget {
                   namedArgs: {'width': '1080', 'height': '500'},
                 ),
                 style: AppStyles.textStyle13Regular.copyWith(
-                  color: Color(0xff64748B),
+                  color: context.colorScheme.onSurfaceVariant,
                 ),
               ),
             ],

@@ -1,6 +1,7 @@
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_state.dart';
 import 'package:ecommerce_dash_board/core/function/show_snack_bar.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_progress_widget.dart';
 import 'package:ecommerce_dash_board/features/add_featured_product/domain/entities/featured_product_entity/featured_product_entity.dart';
@@ -37,7 +38,9 @@ class _AddFeaturedProductBodyState extends State<AddFeaturedProductBody> {
                   const SizedBox(height: 15),
                   Text(
                     LocaleKeys.addFeaturedProduct_imageTitle.tr(),
-                    style: AppStyles.textStyle13Bold,
+                    style: AppStyles.textStyle13Bold.copyWith(
+                      color: context.colorScheme.onSurface,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   BlocListener<GetImageCubit, GetImageState>(
@@ -57,8 +60,8 @@ class _AddFeaturedProductBodyState extends State<AddFeaturedProductBody> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
-                        backgroundColor: Color(0xff059669),
-                        foregroundColor: Colors.white,
+                        backgroundColor: context.colorScheme.primary,
+                        foregroundColor: context.colorScheme.onPrimary,
                       ),
                       onPressed: () {
                         if (featuredProductImage != null) {

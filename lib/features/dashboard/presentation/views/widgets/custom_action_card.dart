@@ -21,7 +21,7 @@ class CustomActionCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 20),
       decoration: ShapeDecoration(
-        color: context.colorScheme.surface,
+        color: context.colorScheme.surfaceContainerLowest,
         shape: RoundedRectangleBorder(
           side: BorderSide(color: context.colorScheme.outlineVariant, width: 2),
           borderRadius: BorderRadius.circular(15),

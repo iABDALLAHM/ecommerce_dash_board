@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_arrow_back.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/views/widgets/get_orders_bloc_provider.dart';
@@ -26,7 +27,9 @@ class OrdersView extends StatelessWidget {
       centerTitle: true,
       title: Text(
         LocaleKeys.orders_title.tr(),
-        style: AppStyles.textStyle23Bold,
+        style: AppStyles.textStyle23Bold.copyWith(
+          color: context.colorScheme.onSurface,
+        ),
       ),
     );
   }

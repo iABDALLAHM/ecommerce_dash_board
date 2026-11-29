@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/shipping_address_entity/shipping_address_entity.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -13,25 +14,32 @@ class AddressDetails extends StatelessWidget {
       padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: Color(0xffEFF6FF),
-        border: Border.all(color: Color(0xffDBEAFE)),
+        color: context.colors.shipped.surface,
+        border: Border.all(color: context.colors.shipped.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.location_on_rounded, color: Color(0xff1D4ED8)),
+              Icon(
+                Icons.location_on_rounded,
+                color: context.colors.shipped.text,
+              ),
               const SizedBox(width: 5),
               Text(
                 LocaleKeys.orders_address_title.tr(),
                 style: AppStyles.textStyle13Bold.copyWith(
-                  color: Color(0xff1D4ED8),
+                  color: context.colors.shipped.text,
                 ),
               ),
             ],
           ),
-          Divider(color: Color(0xffDBEAFE), indent: 10, endIndent: 10),
+          Divider(
+            color: context.colors.shipped.border,
+            indent: 10,
+            endIndent: 10,
+          ),
           const SizedBox(height: 5),
           Text.rich(
             TextSpan(
@@ -39,12 +47,14 @@ class AddressDetails extends StatelessWidget {
                 TextSpan(
                   text: "${LocaleKeys.orders_address_address.tr()}: ",
                   style: AppStyles.textStyle13Regular.copyWith(
-                    color: Color(0xff64748B),
+                    color: context.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 TextSpan(
                   text: shippingAddressEntity.address,
-                  style: AppStyles.textStyle13Regular,
+                  style: AppStyles.textStyle13Regular.copyWith(
+                    color: context.colors.textBody,
+                  ),
                 ),
               ],
             ),
@@ -58,13 +68,15 @@ class AddressDetails extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_address_apartment.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
 
                     TextSpan(
                       text: shippingAddressEntity.addressDetails,
-                      style: AppStyles.textStyle13Regular,
+                      style: AppStyles.textStyle13Regular.copyWith(
+                        color: context.colors.textBody,
+                      ),
                     ),
                   ],
                 ),
@@ -76,19 +88,25 @@ class AddressDetails extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_address_city.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
                       text: shippingAddressEntity.city,
-                      style: AppStyles.textStyle13Regular,
+                      style: AppStyles.textStyle13Regular.copyWith(
+                        color: context.colors.textBody,
+                      ),
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          Divider(color: Color(0xffDBEAFE), indent: 10, endIndent: 10),
+          Divider(
+            color: context.colors.shipped.border,
+            indent: 10,
+            endIndent: 10,
+          ),
           Row(
             children: [
               Text.rich(
@@ -97,12 +115,14 @@ class AddressDetails extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_address_recipient.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
                       text: shippingAddressEntity.name,
-                      style: AppStyles.textStyle13Bold,
+                      style: AppStyles.textStyle13Bold.copyWith(
+                        color: context.colors.textBody,
+                      ),
                     ),
                   ],
                 ),
@@ -114,12 +134,14 @@ class AddressDetails extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_address_phone.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
                       text: shippingAddressEntity.phone,
-                      style: AppStyles.textStyle13Bold,
+                      style: AppStyles.textStyle13Bold.copyWith(
+                        color: context.colors.textBody,
+                      ),
                     ),
                   ],
                 ),

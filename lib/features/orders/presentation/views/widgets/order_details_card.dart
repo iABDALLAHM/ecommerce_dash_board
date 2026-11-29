@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/cart_item_entity/cart_item_entity.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -18,17 +19,20 @@ class OrderDetailsCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: Color(0xffFFFBEB),
-        border: Border.all(color: Color(0xffFDE68A)),
+        color: context.colors.pending.surface,
+        border: Border.all(color: context.colors.pending.border, width: 2),
       ),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colorScheme.surfaceContainerLowest,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Color(0xffFDE68A)),
+              border: Border.all(
+                color: context.colors.pending.border,
+                width: 2,
+              ),
             ),
             child: ClipOval(
               child: Image.network(
@@ -49,7 +53,7 @@ class OrderDetailsCard extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_product_code.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colors.textHint,
                       ),
                     ),
                     TextSpan(
@@ -65,7 +69,7 @@ class OrderDetailsCard extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_product_name.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colors.textHint,
                       ),
                     ),
                     TextSpan(
@@ -81,7 +85,7 @@ class OrderDetailsCard extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_product_price.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colors.textHint,
                       ),
                     ),
                     TextSpan(
@@ -98,7 +102,7 @@ class OrderDetailsCard extends StatelessWidget {
                     TextSpan(
                       text: "${LocaleKeys.orders_product_quantity.tr()}: ",
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: Color(0xff64748B),
+                        color: context.colors.textHint,
                       ),
                     ),
                     TextSpan(

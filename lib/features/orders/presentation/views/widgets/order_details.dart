@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -10,8 +11,8 @@ class OrderDetails extends StatelessWidget {
       padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Color(0xffE2E8F0)),
-        color: Color(0xffF8FAFC),
+        border: Border.all(color: context.colorScheme.outlineVariant),
+        color: context.colorScheme.surfaceContainer,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -19,7 +20,7 @@ class OrderDetails extends StatelessWidget {
           Text(
             title,
             style: AppStyles.textStyle13Regular.copyWith(
-              color: Color(0xff94A3B8),
+              color: context.colors.textHint,
             ),
           ),
           Text(subTitle, style: AppStyles.textStyle13Bold),

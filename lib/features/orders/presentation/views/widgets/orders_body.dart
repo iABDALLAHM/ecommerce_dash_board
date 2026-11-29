@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/cubits/get_stream_orders_cubit/get_orders_and_user_data_cubit.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/cubits/get_stream_orders_cubit/get_orders_and_user_data_states.dart';
@@ -33,7 +34,9 @@ class OrdersBody extends StatelessWidget {
           );
         } else if (state is GetOrdersAndUserDataLoadingState) {
           return Center(
-            child: CircularProgressIndicator(color: Color(0xff059669)),
+            child: CircularProgressIndicator(
+              color: context.colorScheme.primary,
+            ),
           );
         }
         final message = state is GetOrdersAndUserDataFailureState

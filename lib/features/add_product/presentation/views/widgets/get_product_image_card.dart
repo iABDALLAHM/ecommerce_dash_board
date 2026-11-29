@@ -20,6 +20,7 @@ class GetProductImageCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 30, vertical: 30),
       width: double.infinity,
       decoration: BoxDecoration(
+        color: context.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(15),
         border: Border.all(color: context.colors.primaryBorder, width: 2),
       ),

@@ -1,4 +1,5 @@
 import 'package:ecommerce_dash_board/core/function/get_specific_date.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/order_and_user_entity/order_and_user_entity.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/views/widgets/address_details.dart';
@@ -34,7 +35,8 @@ class _OrderCardState extends State<OrderCard> {
       margin: EdgeInsets.only(bottom: 10),
       padding: EdgeInsets.all(17),
       decoration: BoxDecoration(
-        border: Border.all(color: Color(0xffE2E8F0), width: 2),
+        color: context.colorScheme.surfaceContainerLowest,
+        border: Border.all(color: context.colorScheme.outlineVariant, width: 2),
         borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
@@ -45,7 +47,7 @@ class _OrderCardState extends State<OrderCard> {
               Text(
                 LocaleKeys.orders_statusLabel.tr(),
                 style: AppStyles.textStyle13Bold.copyWith(
-                  color: Color(0xff64748B),
+                  color: context.colorScheme.onSurfaceVariant,
                 ),
               ),
               const Spacer(),
@@ -59,27 +61,27 @@ class _OrderCardState extends State<OrderCard> {
               ),
             ],
           ),
-          Divider(color: Color.fromARGB(255, 211, 223, 235)),
+          Divider(color: context.colorScheme.surfaceContainer),
           const SizedBox(height: 14),
           Row(
             children: [
               Text(
                 LocaleKeys.orders_userId.tr(),
                 style: AppStyles.textStyle13Regular.copyWith(
-                  color: Color(0xff64748B),
+                  color: context.colorScheme.onSurfaceVariant,
                 ),
               ),
               Spacer(),
               Container(
                 padding: EdgeInsets.all(5),
                 decoration: BoxDecoration(
-                  color: Color(0xffF1F5F9),
+                  color: context.colorScheme.surfaceContainer,
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: Text(
                   widget.orderAndUserEntity.userEntity.uId,
                   style: AppStyles.textStyle13Bold.copyWith(
-                    color: Color(0xff334155),
+                    color: context.colors.textBody,
                   ),
                 ),
               ),
@@ -148,7 +150,9 @@ class _OrderCardState extends State<OrderCard> {
                     const SizedBox(height: 14),
                     Text(
                       LocaleKeys.orders_items.tr(),
-                      style: AppStyles.textStyle13Bold,
+                      style: AppStyles.textStyle13Bold.copyWith(
+                        color: context.colorScheme.onSurface,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     ListOfOrders(
@@ -164,12 +168,14 @@ class _OrderCardState extends State<OrderCard> {
                       child: ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           shape: RoundedRectangleBorder(
-                            side: BorderSide(color: Color(0xffFECDD3)),
+                            side: BorderSide(
+                              color: context.colors.cancelled.border,
+                            ),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           elevation: 0,
-                          backgroundColor: Color(0xffFFF1F2),
-                          foregroundColor: Color(0xffBE123C),
+                          backgroundColor: context.colors.cancelled.surface,
+                          foregroundColor: context.colors.cancelled.text,
                         ),
                         onPressed: () {
                           seeMore = false;
@@ -185,12 +191,14 @@ class _OrderCardState extends State<OrderCard> {
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
-                        side: BorderSide(color: Color(0xffA7F3D0)),
+                        side: BorderSide(
+                          color: context.colors.delivered.border,
+                        ),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       elevation: 0,
-                      backgroundColor: Color(0xffECFDF5),
-                      foregroundColor: Color(0xff065F46),
+                      backgroundColor: context.colors.delivered.surface,
+                      foregroundColor: context.colors.delivered.text,
                     ),
                     onPressed: () {
                       seeMore = true;

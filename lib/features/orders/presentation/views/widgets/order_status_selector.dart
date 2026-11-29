@@ -1,4 +1,5 @@
 import 'package:ecommerce_dash_board/core/function/show_snack_bar.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/features/orders/data/models/status_style_model/status_style_model.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/order_entity/order_entity.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/order_status_entity/order_status_entity.dart';
@@ -29,16 +30,16 @@ class OrderStatusSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = getStatusStyle(status: currentStatus);
+    final style = getStatusStyle(status: currentStatus, context: context);
     return PopupMenuButton<String>(
       onSelected: onStatusChanged,
       offset: const Offset(0, 40),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      color: Colors.white,
+      color: context.colorScheme.surfaceContainerLowest,
       elevation: 4,
       itemBuilder: (context) {
         return statuses.map((status) {
-          final itemStyle = getStatusStyle(status: status);
+          final itemStyle = getStatusStyle(status: status, context: context);
           final isDone = isStatusCompleted(status: status);
           final isSelected = (status == currentStatus);
           return PopupMenuItem<String>(
@@ -86,7 +87,7 @@ class OrderStatusSelector extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    color: const Color(0xFF1E293B),
+                    color: context.colorScheme.onSurface,
                   ),
                 ),
                 const Spacer(),
@@ -230,42 +231,45 @@ class OrderStatusSelector extends StatelessWidget {
     }
   }
 
-  StatusStyleModel getStatusStyle({required String status}) {
+  StatusStyleModel getStatusStyle({
+    required String status,
+    required BuildContext context,
+  }) {
     switch (status) {
       case "تم قبول الطلب":
-        return const StatusStyleModel(
-          backgroundColor: Color(0xFFEFF6FF),
-          borderColor: Color(0xFF93C5FD),
-          dotColor: Color(0xFF3B82F6),
-          textColor: Color(0xFF1E40AF),
+        return StatusStyleModel(
+          backgroundColor: context.colors.shipped.surface,
+          borderColor: context.colors.shipped.border,
+          dotColor: context.colors.shipped.base,
+          textColor: context.colors.shipped.text,
         );
       case "تم شحنه":
-        return const StatusStyleModel(
-          backgroundColor: Color(0xFFF5F3FF),
-          borderColor: Color(0xFFC4B5FD),
-          dotColor: Color(0xFF8B5CF6),
-          textColor: Color(0xFF5B21B6),
+        return StatusStyleModel(
+          backgroundColor: context.colors.notification.surface,
+          borderColor: context.colors.notification.border,
+          dotColor: context.colors.notification.base,
+          textColor: context.colors.notification.text,
         );
       case "في الطريق":
-        return const StatusStyleModel(
-          backgroundColor: Color(0xFFFFFBEB),
-          borderColor: Color(0xFFFCD34D),
-          dotColor: Color(0xFFF59E0B),
-          textColor: Color(0xFF92400E),
+        return StatusStyleModel(
+          backgroundColor: context.colors.pending.surface,
+          borderColor: context.colors.pending.border,
+          dotColor: context.colors.pending.base,
+          textColor: context.colors.pending.text,
         );
       case "تم التسليم":
-        return const StatusStyleModel(
-          backgroundColor: Color(0xFFECFDF5),
-          borderColor: Color(0xFF6EE7B7),
-          dotColor: Color(0xFF10B981),
-          textColor: Color(0xFF065F46),
+        return StatusStyleModel(
+          backgroundColor: context.colors.delivered.surface,
+          borderColor: context.colors.delivered.border,
+          dotColor: context.colors.delivered.base,
+          textColor: context.colors.delivered.text,
         );
       default:
-        return const StatusStyleModel(
-          backgroundColor: Color(0xFFFEF9C3),
-          borderColor: Color(0xFFFACC15),
-          dotColor: Color(0xFFF59E0B),
-          textColor: Color(0xFF92400E),
+        return StatusStyleModel(
+          backgroundColor: context.colors.pending.surface,
+          borderColor: context.colors.pending.border,
+          dotColor: context.colors.pending.base,
+          textColor: context.colors.pending.text,
         );
     }
   }

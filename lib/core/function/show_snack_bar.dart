@@ -7,7 +7,7 @@ void showSnackBar(BuildContext context, {required String message}) {
     SnackBar(
       duration: Duration(milliseconds: 450),
       elevation: 0,
-      // backgroundColor: AppColors.primaryColor,
+      backgroundColor: context.colorScheme.primary,
       behavior: SnackBarBehavior.floating,
       content: Center(child: Text(message, style: AppStyles.textStyle16Bold)),
     ),

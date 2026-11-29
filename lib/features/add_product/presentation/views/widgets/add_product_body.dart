@@ -1,6 +1,7 @@
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_state.dart';
 import 'package:ecommerce_dash_board/core/function/show_snack_bar.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_progress_widget.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_text_form_field.dart';
@@ -68,7 +69,9 @@ class _AddProductBodyState extends State<AddProductBody> {
                     const SizedBox(height: 20),
                     Text(
                       LocaleKeys.addProduct_imageTitle.tr(),
-                      style: AppStyles.textStyle13Bold,
+                      style: AppStyles.textStyle13Bold.copyWith(
+                        color: context.colors.textBody,
+                      ),
                     ),
                     const SizedBox(height: 10),
                     BlocListener<GetImageCubit, GetImageState>(
@@ -202,7 +205,6 @@ class _AddProductBodyState extends State<AddProductBody> {
                     const SizedBox(height: 6),
                     CustomTextFormField(
                       inputType: TextInputType.number,
-
                       hintText: LocaleKeys.addProduct_quantityHint.tr(
                         namedArgs: {'quantity': '100'},
                       ),

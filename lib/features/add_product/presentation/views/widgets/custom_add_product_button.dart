@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -9,8 +10,8 @@ class CustomAddProductButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Color(0xff059669),
-        foregroundColor: Colors.white,
+        backgroundColor: context.colorScheme.primary,
+        foregroundColor: context.colorScheme.onPrimary,
       ),
       onPressed: onPressed,
       label: Text(LocaleKeys.addProduct_addButton.tr()),

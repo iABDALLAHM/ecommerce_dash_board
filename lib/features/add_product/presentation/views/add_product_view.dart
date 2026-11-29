@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_arrow_back.dart';
 import 'package:ecommerce_dash_board/features/add_product/presentation/views/widgets/add_product_body.dart';
@@ -13,18 +14,21 @@ class AddProductView extends StatelessWidget {
   Widget build(BuildContext context) {
     return AddProductViewBlocProvider(
       child: Scaffold(
-        appBar: buildAddProductAppBar(),
+        backgroundColor: context.colorScheme.surface,
+        appBar: buildAddProductAppBar(context: context),
         body: SafeArea(child: AddProductBody()),
       ),
     );
   }
 
-  AppBar buildAddProductAppBar() => AppBar(
+  AppBar buildAddProductAppBar({required BuildContext context}) => AppBar(
     centerTitle: true,
     leading: CustomArrowBack(),
     title: Text(
       LocaleKeys.addProduct_title.tr(),
-      style: AppStyles.textStyle23Bold,
+      style: AppStyles.textStyle23Bold.copyWith(
+        color: context.colorScheme.onSurface,
+      ),
     ),
   );
 }

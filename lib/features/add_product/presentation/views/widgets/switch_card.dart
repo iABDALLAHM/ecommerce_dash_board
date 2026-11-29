@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -17,8 +18,8 @@ class _SwitchCardState extends State<SwitchCard> {
       padding: EdgeInsets.all(15),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Color(0xffD1FAE5)),
-        color: Color(0xffECFDF5),
+        border: Border.all(color: context.colorScheme.primaryContainer),
+        color: context.colors.primarySurface,
       ),
       child: Row(
         children: [
@@ -32,7 +33,8 @@ class _SwitchCardState extends State<SwitchCard> {
           ),
           Spacer(),
           Switch(
-            activeTrackColor: Color(0xff059669),
+            activeTrackColor: context.colorScheme.primary,
+            inactiveTrackColor: context.colorScheme.surface,
             value: switchValue,
             onChanged: (value) {
               switchValue = !switchValue;

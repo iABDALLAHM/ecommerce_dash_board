@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,12 +13,18 @@ class CustomArrowBack extends StatelessWidget {
       },
       child: Container(
         decoration: ShapeDecoration(
-          color: Color(0xffF1F5F9),
+          color: context.colorScheme.surfaceContainer,
           shape: OvalBorder(
-            side: BorderSide(color: Color(0xffE2E8F0), width: 2),
+            side: BorderSide(
+              color: context.colorScheme.outlineVariant,
+              width: 2,
+            ),
           ),
         ),
-        child: Icon(Icons.arrow_back_ios_new),
+        child: Icon(
+          Icons.arrow_back_ios_new,
+          color: context.colorScheme.onSurfaceVariant,
+        ),
       ),
     );
   }

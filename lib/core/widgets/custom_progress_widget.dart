@@ -14,7 +14,7 @@ class CustomProgressWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ModalProgressHUD(
       progressIndicator: CircularProgressIndicator(
-        // color: AppColors.primaryColor,
+        color: context.colorScheme.primary,
       ),
       blur: 10,
       inAsyncCall: state,

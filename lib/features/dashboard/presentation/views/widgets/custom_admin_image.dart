@@ -12,10 +12,10 @@ class CustomAdminImage extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(10),
       decoration: ShapeDecoration(
-        color: Color(0xffE2E8F0),
+        color: context.colors.primarySurface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15),
-          side: BorderSide( width: 3),
+          side: BorderSide(width: 3, color: context.colorScheme.primary),
         ),
       ),
       child: BlocBuilder<GetUserDataCubit, GetUserDataState>(

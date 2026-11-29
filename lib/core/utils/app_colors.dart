@@ -63,13 +63,13 @@ class AppColors extends ThemeExtension<AppColors> {
     textBody: Color(0xFF334155),
     textHint: Color(0xFF94A3B8),
     pending: StatusColorSet(
-      base: Color(0xFFF59E0B),
-      text: Color(0xFF92400E),
+      base: Color(0xFFFEF3C7),
+      text: Color(0xFFD97706),
       surface: Color(0xFFFFFBEB),
-      border: Color(0xFFFCD34D),
+      border: Color(0xFFFEF3C7),
     ),
     shipped: StatusColorSet(
-      base: Color(0xFF3B82F6),
+      base: Color(0xFFDBEAFE),
       text: Color(0xFF1D4ED8),
       surface: Color(0xFFEFF6FF),
       border: Color(0xFF93C5FD),
@@ -87,14 +87,14 @@ class AppColors extends ThemeExtension<AppColors> {
       border: Color(0xFFFECDD3),
     ),
     notification: StatusColorSet(
-      base: Color(0xFFA855F7),
+      base: Color(0xFFF3E8FF),
       text: Color(0xFF7E22CE),
       surface: Color(0xFFFAF5FF),
       border: Color(0xFFD8B4FE),
     ),
   );
 
-  static const dark = AppColors(
+  static final dark = AppColors(
     primaryDark: Color(0xFF047857),
     primaryLight: Color(0xFF34D399),
     primarySurface: Color(0xFF022C22),
@@ -102,13 +102,13 @@ class AppColors extends ThemeExtension<AppColors> {
     textBody: Color(0xFFCBD5E1),
     textHint: Color(0xFF64748B),
     pending: StatusColorSet(
-      base: Color(0xFFFBBF24),
-      text: Color(0xFFFCD34D),
+      base: Color(0xFFF59E0B),
+      text: Color(0xFFFBBF24),
       surface: Color(0x26F59E0B),
-      border: Color(0x66F59E0B),
+      border: Color(0x4DF59E0B),
     ),
     shipped: StatusColorSet(
-      base: Color(0xFF3B82F6),
+      base: Color.fromRGBO(59, 130, 246, 0.15),
       text: Color(0xFF60A5FA),
       surface: Color(0x263B82F6),
       border: Color(0x4D3B82F6),
@@ -126,7 +126,7 @@ class AppColors extends ThemeExtension<AppColors> {
       border: Color(0x4DF43F5E),
     ),
     notification: StatusColorSet(
-      base: Color(0xFFA855F7),
+      base: Color(0xFFA855F7).withValues(alpha: 0.15),
       text: Color(0xFFC084FC),
       surface: Color(0x26A855F7),
       border: Color(0x4DA855F7),

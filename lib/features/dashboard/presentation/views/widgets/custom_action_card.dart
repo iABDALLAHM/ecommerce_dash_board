@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomActionCard extends StatelessWidget {
@@ -20,9 +21,9 @@ class CustomActionCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 20),
       decoration: ShapeDecoration(
-        color: Color(0xffF8FAFC),
+        color: context.colorScheme.surface,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: Color(0xffE2E8F0), width: 2),
+          side: BorderSide(color: context.colorScheme.outlineVariant, width: 2),
           borderRadius: BorderRadius.circular(15),
         ),
       ),
@@ -65,7 +66,10 @@ class CustomActionCard extends StatelessWidget {
               padding: EdgeInsets.all(10),
               decoration: ShapeDecoration(
                 shape: OvalBorder(
-                  side: BorderSide(width: 2, color: Color(0xffE2E8F0)),
+                  side: BorderSide(
+                    width: 2,
+                    color: context.colorScheme.outlineVariant,
+                  ),
                 ),
               ),
               child: RotatedBox(

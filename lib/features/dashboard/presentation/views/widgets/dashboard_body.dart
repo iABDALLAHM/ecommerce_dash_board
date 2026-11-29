@@ -1,4 +1,5 @@
 import 'package:ecommerce_dash_board/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_routes.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_progress_widget.dart';
 import 'package:ecommerce_dash_board/features/dashboard/presentation/cubits/get_orders_cubit/get_orders_cubit.dart';
@@ -56,28 +57,33 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                                       context.push(AppRoutes.orders);
                                     }
                                   },
-                                  borderColor: Color(0xffD1FAE5),
-                                  cardColor: Color(0xffECFDF5),
-                                  title: LocaleKeys.dashboard_todayOrders.tr(context: context),
+                                  borderColor:
+                                      context.colorScheme.primaryContainer,
+                                  cardColor: context.colors.primarySurface,
+                                  title: LocaleKeys.dashboard_todayOrders.tr(
+                                    context: context,
+                                  ),
                                   stateIcon: Icon(
                                     Icons.shopping_bag_outlined,
-                                    color: Color(0xff059669),
+                                    color: context.colorScheme.primary,
                                   ),
-                                  iconBackgroundColor: Color(0xffD1FAE5),
+                                  iconBackgroundColor:
+                                      context.colorScheme.primaryContainer,
                                   subTitle: state.todayOrders.length.toString(),
                                 ),
                               ),
                               Expanded(
                                 child: StateCard(
-                                  borderColor: Color(0xffFEF3C7),
-                                  cardColor: Color(0xffFFFBEB),
+                                  borderColor: context.colors.pending.border,
+                                  cardColor: context.colors.pending.surface,
                                   title: LocaleKeys.dashboard_totalProducts
                                       .tr(),
                                   stateIcon: Icon(
                                     Icons.view_in_ar_outlined,
-                                    color: Color(0xffD97706),
+                                    color: context.colors.pending.text,
                                   ),
-                                  iconBackgroundColor: Color(0xffFEF3C7),
+                                  iconBackgroundColor:
+                                      context.colors.pending.border,
                                   subTitle: state.allOrders.length.toString(),
                                   onTap: () {},
                                 ),
@@ -90,29 +96,32 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                             children: [
                               Expanded(
                                 child: StateCard(
-                                  borderColor: Color(0xffD1FAE5),
-                                  cardColor: Color(0xffECFDF5),
+                                  borderColor:
+                                      context.colorScheme.primaryContainer,
+                                  cardColor: context.colors.primarySurface,
                                   title: LocaleKeys.dashboard_todayOrders.tr(),
                                   stateIcon: Icon(
                                     Icons.shopping_bag_outlined,
-                                    color: Color(0xff059669),
+                                    color: context.colorScheme.primary,
                                   ),
-                                  iconBackgroundColor: Color(0xffD1FAE5),
+                                  iconBackgroundColor:
+                                      context.colorScheme.primaryContainer,
                                   subTitle: "",
                                   onTap: () {},
                                 ),
                               ),
                               Expanded(
                                 child: StateCard(
-                                  borderColor: Color(0xffFEF3C7),
-                                  cardColor: Color(0xffFFFBEB),
+                                  borderColor: context.colors.pending.border,
+                                  cardColor: context.colors.pending.surface,
                                   title: LocaleKeys.dashboard_totalProducts
                                       .tr(),
                                   stateIcon: Icon(
                                     Icons.view_in_ar_outlined,
-                                    color: Color(0xffD97706),
+                                    color: context.colors.pending.text,
                                   ),
-                                  iconBackgroundColor: Color(0xffFEF3C7),
+                                  iconBackgroundColor:
+                                      context.colors.pending.base,
                                   subTitle: "",
                                   onTap: () {},
                                 ),
@@ -128,13 +137,14 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 20,
+                        color: context.colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 15),
 
                     CustomActionCard(
-                      color: Color(0xffD1FAE5),
-                      iconColor: Color(0xff047857),
+                      color: context.colorScheme.primaryContainer,
+                      iconColor: context.colorScheme.primary,
                       title: LocaleKeys.dashboard_actions_addProduct.tr(),
                       subTitle: LocaleKeys
                           .dashboard_actions_addProductDescription
@@ -148,8 +158,8 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 10),
 
                     CustomActionCard(
-                      color: Color(0xffDBEAFE),
-                      iconColor: Color(0xff1D4ED8),
+                      color: context.colors.shipped.base,
+                      iconColor: context.colors.shipped.text,
                       title: LocaleKeys.dashboard_actions_manageOrders.tr(),
                       subTitle: LocaleKeys
                           .dashboard_actions_manageOrdersDescription
@@ -162,8 +172,8 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 10),
 
                     CustomActionCard(
-                      color: Color(0xffFEF3C7),
-                      iconColor: Color(0xffB45309),
+                      color: context.colors.pending.border,
+                      iconColor: context.colors.pending.text,
                       title: LocaleKeys.dashboard_actions_featuredProducts.tr(),
                       subTitle: LocaleKeys
                           .dashboard_actions_featuredProductsDescription
@@ -176,8 +186,8 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 10),
 
                     CustomActionCard(
-                      color: Color(0xffF3E8FF),
-                      iconColor: Color(0xff7E22CE),
+                      color: context.colors.notification.base,
+                      iconColor: context.colors.notification.text,
                       title: LocaleKeys.dashboard_actions_sendNotification.tr(),
                       subTitle: LocaleKeys
                           .dashboard_actions_sendNotificationDescription

@@ -1,5 +1,6 @@
 import 'package:ecommerce_dash_board/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_user_data_cubit/get_user_data_state.dart';
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/features/dashboard/presentation/views/widgets/custom_admin_image.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_dark_mode_button.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_language_button.dart';
@@ -17,6 +18,7 @@ class DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return DashboardViewBlocProvider(
       child: Scaffold(
+        backgroundColor: context.colorScheme.surface,
         appBar: buildDashboardViewAppBar(context: context),
         body: DashBoardBody(),
       ),
@@ -24,6 +26,7 @@ class DashboardView extends StatelessWidget {
   }
 
   AppBar buildDashboardViewAppBar({required BuildContext context}) => AppBar(
+    backgroundColor: context.colorScheme.surface,
     actions: [
       CustomLanguageButton(),
       const SizedBox(width: 10),
@@ -49,7 +52,7 @@ class DashboardView extends StatelessWidget {
                         ),
                         style: TextStyle(
                           fontSize: 15,
-                          color: Color(0xff94A3B8),
+                          color: context.colors.textHint,
                         ),
                       ),
                     ],
@@ -58,7 +61,10 @@ class DashboardView extends StatelessWidget {
                 return Skeletonizer(
                   child: Text(
                     LocaleKeys.dashboard_welcomeLoading.tr(),
-                    style: TextStyle(fontSize: 15, color: Color(0xff94A3B8)),
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: context.colors.textHint,
+                    ),
                   ),
                 );
               },
@@ -69,22 +75,26 @@ class DashboardView extends StatelessWidget {
               children: [
                 Text(
                   LocaleKeys.dashboard_title.tr(),
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: context.colorScheme.onSurface,
+                  ),
                 ),
                 const SizedBox(width: 15),
                 Container(
                   padding: EdgeInsets.all(5),
                   decoration: ShapeDecoration(
-                    color: Color(0xffD1FAE5),
+                    color: context.colorScheme.primaryContainer,
                     shape: RoundedRectangleBorder(
-                      side: BorderSide(color: Color(0xffA7F3D0)),
+                      side: BorderSide(color: context.colors.primaryBorder),
                       borderRadius: BorderRadius.circular(15),
                     ),
                   ),
                   child: Text(
                     LocaleKeys.dashboard_role.tr(context: context),
                     style: TextStyle(
-                      color: Color(0xff047857),
+                      color: context.colorScheme.primary,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),

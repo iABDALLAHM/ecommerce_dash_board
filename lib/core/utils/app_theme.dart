@@ -39,7 +39,7 @@ abstract class AppTheme {
       onPrimaryContainer: Color(0xFF34D399),
       surface: Color(0xff0F172A),
       surfaceContainerLowest: Color(0xff1E293B),
-      surfaceContainer: Color(0xff1E293B),
+      surfaceContainer: Color(0xFF0F172A).withValues(alpha: 0.80),
       onSurface: Color(0xffF8FAFC),
       onSurfaceVariant: Color(0xff94A3B8),
       outline: Color(0xff475569),

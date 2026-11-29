@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class StateCard extends StatelessWidget {
@@ -27,7 +28,7 @@ class StateCard extends StatelessWidget {
           color: cardColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: BorderSide(color: borderColor),
+            side: BorderSide(color: borderColor, width: 1.5),
           ),
         ),
         child: Column(
@@ -35,7 +36,10 @@ class StateCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(title, style: TextStyle(color: Color(0xff64748B))),
+                Text(
+                  title,
+                  style: TextStyle(color: context.colorScheme.onSurfaceVariant),
+                ),
                 Container(
                   padding: EdgeInsets.all(10),
                   decoration: ShapeDecoration(
@@ -53,7 +57,11 @@ class StateCard extends StatelessWidget {
               children: [
                 Text(
                   subTitle,
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: context.colorScheme.onSurface,
+                  ),
                 ),
               ],
             ),

@@ -1,3 +1,4 @@
+import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/features/dashboard/presentation/cubits/sign_out_cubit/sign_out_cubit.dart';
 import 'package:ecommerce_dash_board/features/dashboard/presentation/views/widgets/show_sign_out_dialog.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -15,10 +16,10 @@ class CustomSignOutButton extends StatelessWidget {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15),
-          side: BorderSide(width: 2, color: Color(0xffFECDD3)),
+          side: BorderSide(width: 2, color: context.colors.cancelled.border),
         ),
-        backgroundColor: Color(0xffFFF1F2),
-        foregroundColor: Color(0xffE11D48),
+        backgroundColor: context.colors.cancelled.surface,
+        foregroundColor: context.colors.cancelled.text,
       ),
       onPressed: () {
         showDialog(
@@ -32,9 +33,7 @@ class CustomSignOutButton extends StatelessWidget {
           },
         );
       },
-      label: Text(LocaleKeys.dashboard_signOut.tr(
-        context: context
-      )),
+      label: Text(LocaleKeys.dashboard_signOut.tr(context: context)),
       icon: Icon(Icons.logout_outlined),
     );
   }

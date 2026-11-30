@@ -40,48 +40,59 @@ class OrderUserDetails extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                LocaleKeys.orders_user_orderFrom.tr(),
-                style: TextStyle(fontSize: 11, color: context.colors.textHint),
-              ),
-              Row(
-                children: [
-                  Text(
-                    "${LocaleKeys.orders_user_name.tr()}: ",
-                    style: AppStyles.textStyle13Bold.copyWith(
-                      color: context.colorScheme.onSurface,
-                    ),
-                  ),
-                  Text(
-                    userEntity.name,
-                    style: AppStyles.textStyle13Bold.copyWith(
-                      color: context.colors.primaryDark,
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Text(
-                    "${LocaleKeys.common_email.tr()}: ",
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FittedBox(
+                  child: Text(
+                    LocaleKeys.orders_user_orderFrom.tr(),
                     style: TextStyle(
                       fontSize: 11,
                       color: context.colors.textHint,
                     ),
                   ),
-                  Text(
-                    userEntity.email,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: context.colors.primaryDark,
-                    ),
+                ),
+                FittedBox(
+                  child: Row(
+                    children: [
+                      Text(
+                        "${LocaleKeys.orders_user_name.tr()}: ",
+                        style: AppStyles.textStyle13Bold.copyWith(
+                          color: context.colorScheme.onSurface,
+                        ),
+                      ),
+                      Text(
+                        userEntity.name,
+                        style: AppStyles.textStyle13Bold.copyWith(
+                          color: context.colors.primaryDark,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ],
+                ),
+                FittedBox(
+                  child: Row(
+                    children: [
+                      Text(
+                        "${LocaleKeys.common_email.tr()}: ",
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: context.colors.textHint,
+                        ),
+                      ),
+                      Text(
+                        userEntity.email,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: context.colors.primaryDark,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

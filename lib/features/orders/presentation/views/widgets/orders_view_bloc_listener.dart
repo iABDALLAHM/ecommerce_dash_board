@@ -9,7 +9,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class OrdersViewBlocListener extends StatelessWidget {
   const OrdersViewBlocListener({super.key, required this.child});
+
   final Widget child;
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<ChangeOrderStatusCubit, ChangeOrderStatusStates>(

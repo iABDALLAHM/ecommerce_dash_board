@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 class AddressDetails extends StatelessWidget {
   const AddressDetails({super.key, required this.shippingAddressEntity});
   final ShippingAddressEntity shippingAddressEntity;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -59,8 +60,10 @@ class AddressDetails extends StatelessWidget {
               ],
             ),
           ),
+
           const SizedBox(height: 5),
-          Row(
+
+          Wrap(
             children: [
               Text.rich(
                 TextSpan(
@@ -71,7 +74,6 @@ class AddressDetails extends StatelessWidget {
                         color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
-
                     TextSpan(
                       text: shippingAddressEntity.addressDetails,
                       style: AppStyles.textStyle13Regular.copyWith(
@@ -102,12 +104,13 @@ class AddressDetails extends StatelessWidget {
               ),
             ],
           ),
+
           Divider(
             color: context.colors.shipped.border,
             indent: 10,
             endIndent: 10,
           ),
-          Row(
+          Wrap(
             children: [
               Text.rich(
                 TextSpan(

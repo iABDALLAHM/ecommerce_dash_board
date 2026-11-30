@@ -25,6 +25,8 @@ class OrderDetailsCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
+            width: 80,
+            height: 80,
             padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             decoration: BoxDecoration(
               color: context.colorScheme.surfaceContainerLowest,
@@ -44,75 +46,90 @@ class OrderDetailsCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text.rich(
-                TextSpan(
-                  children: [
+
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text.rich(
                     TextSpan(
-                      text: "${LocaleKeys.orders_product_code.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
-                        color: context.colors.textHint,
-                      ),
+                      children: [
+                        TextSpan(
+                          text: "${LocaleKeys.orders_product_code.tr()}: ",
+                          style: AppStyles.textStyle13Regular.copyWith(
+                            color: context.colors.textHint,
+                          ),
+                        ),
+                        TextSpan(
+                          text: cartItemEntity.productEntity.productCode,
+                          style: AppStyles.textStyle13Bold,
+                        ),
+                      ],
                     ),
-                    TextSpan(
-                      text: cartItemEntity.productEntity.productCode,
-                      style: AppStyles.textStyle13Bold,
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-              Text.rich(
-                TextSpan(
-                  children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text.rich(
                     TextSpan(
-                      text: "${LocaleKeys.orders_product_name.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
-                        color: context.colors.textHint,
-                      ),
+                      children: [
+                        TextSpan(
+                          text: "${LocaleKeys.orders_product_name.tr()}: ",
+                          style: AppStyles.textStyle13Regular.copyWith(
+                            color: context.colors.textHint,
+                          ),
+                        ),
+                        TextSpan(
+                          text: productName,
+                          style: AppStyles.textStyle13Bold,
+                        ),
+                      ],
                     ),
-                    TextSpan(
-                      text: productName,
-                      style: AppStyles.textStyle13Bold,
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-              Text.rich(
-                TextSpan(
-                  children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text.rich(
                     TextSpan(
-                      text: "${LocaleKeys.orders_product_price.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
-                        color: context.colors.textHint,
-                      ),
+                      children: [
+                        TextSpan(
+                          text: "${LocaleKeys.orders_product_price.tr()}: ",
+                          style: AppStyles.textStyle13Regular.copyWith(
+                            color: context.colors.textHint,
+                          ),
+                        ),
+                        TextSpan(
+                          text: cartItemEntity.productEntity.productPrice
+                              .toString(),
+                          style: AppStyles.textStyle13Bold,
+                        ),
+                      ],
                     ),
-                    TextSpan(
-                      text: cartItemEntity.productEntity.productPrice
-                          .toString(),
-                      style: AppStyles.textStyle13Bold,
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-              Text.rich(
-                TextSpan(
-                  children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text.rich(
                     TextSpan(
-                      text: "${LocaleKeys.orders_product_quantity.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
-                        color: context.colors.textHint,
-                      ),
+                      children: [
+                        TextSpan(
+                          text: "${LocaleKeys.orders_product_quantity.tr()}: ",
+                          style: AppStyles.textStyle13Regular.copyWith(
+                            color: context.colors.textHint,
+                          ),
+                        ),
+                        TextSpan(
+                          text: cartItemEntity.quantity.toString(),
+                          style: AppStyles.textStyle13Bold,
+                        ),
+                      ],
                     ),
-                    TextSpan(
-                      text: cartItemEntity.quantity.toString(),
-                      style: AppStyles.textStyle13Bold,
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

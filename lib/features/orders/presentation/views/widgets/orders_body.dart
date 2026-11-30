@@ -16,21 +16,24 @@ class OrdersBody extends StatelessWidget {
     return BlocBuilder<GetOrdersAndUserDataCubit, GetOrdersAndUserDataStates>(
       builder: (context, state) {
         if (state is GetOrdersAndUserDataSuccessState) {
-          return ListView.builder(
-            padding: EdgeInsets.only(top: 20),
-            itemCount: state.ordersAndUserData.length,
-            itemBuilder: (context, index) {
-              return Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  bottom: 10,
-                  start: 5,
-                  end: 5,
-                ),
-                child: OrderCard(
-                  orderAndUserEntity: state.ordersAndUserData[index],
-                ),
-              );
-            },
+          return Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: ListView.builder(
+              padding: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+              itemCount: state.ordersAndUserData.length,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    bottom: 10,
+                    start: 5,
+                    end: 5,
+                  ),
+                  child: OrderCard(
+                    orderAndUserEntity: state.ordersAndUserData[index],
+                  ),
+                );
+              },
+            ),
           );
         } else if (state is GetOrdersAndUserDataLoadingState) {
           return Center(

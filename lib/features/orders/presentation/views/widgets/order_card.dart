@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ecommerce_dash_board/core/function/get_specific_date.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
@@ -31,6 +33,8 @@ class _OrderCardState extends State<OrderCard> {
 
   @override
   Widget build(BuildContext context) {
+    var width = MediaQuery.of(context).size.width;
+    log(width.toString() + "here");
     return Container(
       margin: EdgeInsets.only(bottom: 10),
       padding: EdgeInsets.all(17),
@@ -42,28 +46,46 @@ class _OrderCardState extends State<OrderCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Text(
-                LocaleKeys.orders_statusLabel.tr(),
-                style: AppStyles.textStyle13Bold.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
+              children: [
+                Text(
+                  LocaleKeys.orders_statusLabel.tr(),
+                  style: AppStyles.textStyle13Bold.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-              const Spacer(),
-              OrderStatusSelector(
-                orderEntity: widget.orderAndUserEntity.orderEntity,
-                currentStatus: currentStatus,
-                onStatusChanged: (value) {
-                  currentStatus = value;
-                  setState(() {});
-                },
-              ),
-            ],
+                const SizedBox(width: 10),
+                width < 390
+                    ? Align(
+                        alignment: AlignmentGeometry.centerRight,
+                        child: OrderStatusSelector(
+                          orderEntity: widget.orderAndUserEntity.orderEntity,
+                          currentStatus: currentStatus,
+                          onStatusChanged: (value) {
+                            currentStatus = value;
+                            setState(() {});
+                          },
+                        ),
+                      )
+                    : OrderStatusSelector(
+                        orderEntity: widget.orderAndUserEntity.orderEntity,
+                        currentStatus: currentStatus,
+                        onStatusChanged: (value) {
+                          currentStatus = value;
+                          setState(() {});
+                        },
+                      ),
+              ],
+            ),
           ),
           Divider(color: context.colorScheme.surfaceContainer),
           const SizedBox(height: 14),
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 LocaleKeys.orders_userId.tr(),
@@ -71,17 +93,22 @@ class _OrderCardState extends State<OrderCard> {
                   color: context.colorScheme.onSurfaceVariant,
                 ),
               ),
-              Spacer(),
-              Container(
-                padding: EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: context.colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Text(
-                  widget.orderAndUserEntity.userEntity.uId,
-                  style: AppStyles.textStyle13Bold.copyWith(
-                    color: context.colors.textBody,
+              const SizedBox(width: 12),
+              Flexible(
+                child: Container(
+                  padding: EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.surfaceContainer,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      widget.orderAndUserEntity.userEntity.uId,
+                      style: AppStyles.textStyle13Bold.copyWith(
+                        color: context.colors.textBody,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -90,51 +117,58 @@ class _OrderCardState extends State<OrderCard> {
           const SizedBox(height: 8),
           OrderUserDetails(userEntity: widget.orderAndUserEntity.userEntity),
           const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: OrderDetails(
-                  title: LocaleKeys.orders_orderNumber.tr(),
-                  subTitle: widget.orderAndUserEntity.orderEntity.orderNumber,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: OrderDetails(
-                  title: LocaleKeys.orders_totalPrice.tr(),
-                  subTitle: LocaleKeys.orders_totalValue.tr(
-                    namedArgs: {
-                      'amount': widget.orderAndUserEntity.orderEntity.totalPrice
-                          .toInt()
-                          .toString(),
-                      'currency': LocaleKeys.orders_currency.tr(),
-                    },
+          IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: OrderDetails(
+                    title: LocaleKeys.orders_orderNumber.tr(),
+                    subTitle: widget.orderAndUserEntity.orderEntity.orderNumber,
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OrderDetails(
+                    title: LocaleKeys.orders_totalPrice.tr(),
+                    subTitle: LocaleKeys.orders_totalValue.tr(
+                      namedArgs: {
+                        'amount': widget
+                            .orderAndUserEntity
+                            .orderEntity
+                            .totalPrice
+                            .toInt()
+                            .toString(),
+                        'currency': LocaleKeys.orders_currency.tr(),
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: OrderDetails(
-                  title: LocaleKeys.orders_cashPayment.tr(),
-                  subTitle: widget.orderAndUserEntity.orderEntity.payWithCash
-                      ? LocaleKeys.orders_payment_cash.tr()
-                      : LocaleKeys.orders_payment_notCash.tr(),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: OrderDetails(
-                  title: LocaleKeys.orders_orderDate.tr(),
-                  subTitle: getSpecificDate(
-                    date: widget.orderAndUserEntity.orderEntity.date,
+          IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: OrderDetails(
+                    title: LocaleKeys.orders_cashPayment.tr(),
+                    subTitle: widget.orderAndUserEntity.orderEntity.payWithCash
+                        ? LocaleKeys.orders_payment_cash.tr()
+                        : LocaleKeys.orders_payment_notCash.tr(),
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OrderDetails(
+                    title: LocaleKeys.orders_orderDate.tr(),
+                    subTitle: getSpecificDate(
+                      date: widget.orderAndUserEntity.orderEntity.date,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 18),
           seeMore == true

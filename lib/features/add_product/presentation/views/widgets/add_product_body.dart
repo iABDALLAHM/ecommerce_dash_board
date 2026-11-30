@@ -83,122 +83,153 @@ class _AddProductBodyState extends State<AddProductBody> {
                       child: GetProductImageCard(),
                     ),
                     const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(LocaleKeys.addProduct_nameAr.tr()),
-                              const SizedBox(height: 6),
-                              CustomTextFormField(
-                                hintText: LocaleKeys.addProduct_nameArHint.tr(),
-                                onSaved: (value) {
-                                  productNameAr = value ?? "";
-                                },
-                              ),
-                            ],
+                    IntrinsicHeight(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  LocaleKeys.addProduct_nameAr.tr(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 6),
+                                CustomTextFormField(
+                                  hintText: LocaleKeys.addProduct_nameArHint
+                                      .tr(),
+                                  onSaved: (value) {
+                                    productNameAr = value ?? "";
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(LocaleKeys.addProduct_nameEn.tr()),
-                              const SizedBox(height: 6),
-                              CustomTextFormField(
-                                hintText: LocaleKeys.addProduct_nameEnHint.tr(),
-                                onSaved: (value) {
-                                  productNameEn = value ?? "";
-                                },
-                              ),
-                            ],
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  LocaleKeys.addProduct_nameEn.tr(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 6),
+                                CustomTextFormField(
+                                  hintText: LocaleKeys.addProduct_nameEnHint
+                                      .tr(),
+                                  onSaved: (value) {
+                                    productNameEn = value ?? "";
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(LocaleKeys.addProduct_price.tr()),
-                              const SizedBox(height: 6),
-                              CustomTextFormField(
-                                inputType: TextInputType.number,
-                                hintText: LocaleKeys.addProduct_priceHint.tr(
-                                  namedArgs: {'price': '30'},
+                    IntrinsicHeight(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  LocaleKeys.addProduct_price.tr(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                onSaved: (value) {
-                                  productPrice = num.parse(value!);
-                                },
-                              ),
-                            ],
+                                const SizedBox(height: 6),
+                                CustomTextFormField(
+                                  inputType: TextInputType.number,
+                                  hintText: LocaleKeys.addProduct_priceHint.tr(
+                                    namedArgs: {'price': '30'},
+                                  ),
+                                  onSaved: (value) {
+                                    productPrice = num.parse(value!);
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(LocaleKeys.addProduct_sku.tr()),
-                              const SizedBox(height: 6),
-                              CustomTextFormField(
-                                hintText: LocaleKeys.addProduct_skuHint.tr(),
-                                onSaved: (value) {
-                                  productCode = value?.toLowerCase() ?? "";
-                                },
-                              ),
-                            ],
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  LocaleKeys.addProduct_sku.tr(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 6),
+                                CustomTextFormField(
+                                  hintText: LocaleKeys.addProduct_skuHint.tr(),
+                                  onSaved: (value) {
+                                    productCode = value?.toLowerCase() ?? "";
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(LocaleKeys.addProduct_expiration.tr()),
-                              const SizedBox(height: 6),
-                              CustomTextFormField(
-                                inputType: TextInputType.number,
-
-                                hintText: LocaleKeys.addProduct_expirationHint
-                                    .tr(namedArgs: {'months': '1'}),
-                                onSaved: (value) {
-                                  expirationMonths = int.parse(value!);
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(LocaleKeys.addProduct_calories.tr()),
-                              const SizedBox(height: 6),
-                              CustomTextFormField(
-                                inputType: TextInputType.number,
-
-                                hintText: LocaleKeys.addProduct_caloriesHint.tr(
-                                  namedArgs: {'calories': '350'},
+                    IntrinsicHeight(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  LocaleKeys.addProduct_expiration.tr(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                onSaved: (value) {
-                                  numberOfCalories = int.parse(value!);
-                                },
-                              ),
-                            ],
+                                const SizedBox(height: 6),
+                                CustomTextFormField(
+                                  inputType: TextInputType.number,
+
+                                  hintText: LocaleKeys.addProduct_expirationHint
+                                      .tr(namedArgs: {'months': '1'}),
+                                  onSaved: (value) {
+                                    expirationMonths = int.parse(value!);
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  LocaleKeys.addProduct_calories.tr(),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 6),
+                                CustomTextFormField(
+                                  inputType: TextInputType.number,
+
+                                  hintText: LocaleKeys.addProduct_caloriesHint
+                                      .tr(namedArgs: {'calories': '350'}),
+                                  onSaved: (value) {
+                                    numberOfCalories = int.parse(value!);
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 16),
                     Text(LocaleKeys.addProduct_quantity.tr()),

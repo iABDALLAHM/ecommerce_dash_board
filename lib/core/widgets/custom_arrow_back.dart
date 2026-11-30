@@ -12,6 +12,8 @@ class CustomArrowBack extends StatelessWidget {
         context.pop();
       },
       child: Container(
+        width: 50,
+        height: 50,
         decoration: ShapeDecoration(
           color: context.colorScheme.surfaceContainer,
           shape: OvalBorder(
@@ -21,9 +23,12 @@ class CustomArrowBack extends StatelessWidget {
             ),
           ),
         ),
-        child: Icon(
-          Icons.arrow_back_ios_new,
-          color: context.colorScheme.onSurfaceVariant,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Icon(
+            Icons.arrow_back_ios_new,
+            color: context.colorScheme.onSurfaceVariant,
+          ),
         ),
       ),
     );

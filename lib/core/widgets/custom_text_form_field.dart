@@ -32,6 +32,7 @@ class CustomTextFormField extends StatelessWidget {
         return null;
       },
       decoration: InputDecoration(
+        hintMaxLines: 1,
         prefixIcon: prefixIcon,
         errorStyle: TextStyle(fontSize: 0),
         filled: true,

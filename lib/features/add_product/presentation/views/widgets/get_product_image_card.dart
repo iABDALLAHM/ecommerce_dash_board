@@ -56,7 +56,9 @@ class GetProductImageCard extends StatelessWidget {
                   context.read<GetImageCubit>().pickImage();
                 },
                 child: Container(
-                  padding: EdgeInsets.all(8),
+                  width: 60,
+                  height: 60,
+                  padding: EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     color: context.colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(10),

@@ -23,15 +23,19 @@ class _SwitchCardState extends State<SwitchCard> {
       ),
       child: Row(
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(LocaleKeys.addProduct_organic.tr()),
-              const SizedBox(height: 6),
-              Text(LocaleKeys.addProduct_organicDescription.tr()),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(LocaleKeys.addProduct_organic.tr()),
+                const SizedBox(height: 6),
+                Text(
+                  LocaleKeys.addProduct_organicDescription.tr(),
+                  maxLines: 2,
+                ),
+              ],
+            ),
           ),
-          Spacer(),
           Switch(
             activeTrackColor: context.colorScheme.primary,
             inactiveTrackColor: context.colorScheme.surface,

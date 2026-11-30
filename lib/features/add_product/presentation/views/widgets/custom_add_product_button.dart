@@ -14,8 +14,16 @@ class CustomAddProductButton extends StatelessWidget {
         foregroundColor: context.colorScheme.onPrimary,
       ),
       onPressed: onPressed,
-      label: Text(LocaleKeys.addProduct_addButton.tr()),
-      icon: Icon(Icons.add_rounded),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+
+        child: Text(LocaleKeys.addProduct_addButton.tr()),
+      ),
+      icon: FittedBox(
+        fit: BoxFit.scaleDown,
+
+        child: Icon(Icons.add_rounded, size: 25),
+      ),
     );
   }
 }

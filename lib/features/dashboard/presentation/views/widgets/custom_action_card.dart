@@ -29,21 +29,19 @@ class CustomActionCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 15, horizontal: 5),
-              decoration: ShapeDecoration(
-                color: color,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15),
-                ),
+          Container(
+            width: 50,
+            height: 50,
+            decoration: ShapeDecoration(
+              color: color,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
               ),
-              child: Center(child: Icon(icon, color: iconColor)),
             ),
+            child: Icon(icon, color: iconColor),
           ),
           const SizedBox(width: 15),
           Expanded(
-            flex: 4,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -64,7 +62,7 @@ class CustomActionCard extends StatelessWidget {
               ],
             ),
           ),
-          Spacer(),
+          const SizedBox(width: 12),
           GestureDetector(
             onTap: onTap,
             child: Container(

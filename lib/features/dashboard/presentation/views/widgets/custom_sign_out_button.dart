@@ -33,8 +33,14 @@ class CustomSignOutButton extends StatelessWidget {
           },
         );
       },
-      label: Text(LocaleKeys.dashboard_signOut.tr(context: context)),
-      icon: Icon(Icons.logout_outlined),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(LocaleKeys.dashboard_signOut.tr(context: context)),
+      ),
+      icon: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Icon(Icons.logout_outlined, size: 25),
+      ),
     );
   }
 }

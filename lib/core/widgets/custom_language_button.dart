@@ -14,7 +14,9 @@ class CustomLanguageButton extends StatelessWidget {
         await context.setLocale(Locale(isArabic ? 'en' : 'ar'));
       },
       child: Container(
-        padding: EdgeInsets.all(14),
+        width: 50,
+        height: 50,
+        padding: EdgeInsets.all(4),
         decoration: ShapeDecoration(
           color: context.colorScheme.surfaceContainer,
           shape: RoundedRectangleBorder(
@@ -22,23 +24,15 @@ class CustomLanguageButton extends StatelessWidget {
             side: BorderSide(color: context.colorScheme.outlineVariant),
           ),
         ),
-        child: isArabic
-            ? Center(
-                child: Text(
-                  "EN",
-                  style: AppStyles.textStyle13Bold.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              )
-            : Center(
-                child: Text(
-                  "عربي",
-                  style: AppStyles.textStyle13Bold.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            isArabic ? "EN" : "عربي",
+            style: AppStyles.textStyle13Bold.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
       ),
     );
   }

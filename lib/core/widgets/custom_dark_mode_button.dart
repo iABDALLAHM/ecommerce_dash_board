@@ -14,6 +14,8 @@ class CustomDarkModeButton extends StatelessWidget {
         context.read<ChangeThemeCubit>().toggoleTheme();
       },
       child: Container(
+        width: 50,
+        height: 50,
         margin: EdgeInsetsDirectional.only(end: 5),
         padding: EdgeInsets.all(11),
         decoration: ShapeDecoration(
@@ -23,12 +25,13 @@ class CustomDarkModeButton extends StatelessWidget {
             side: BorderSide(color: context.colorScheme.outlineVariant),
           ),
         ),
-        child: themeMode == ThemeMode.dark
-            ? Icon(Icons.sunny, color: context.colorScheme.onSurfaceVariant)
-            : Icon(
-                Icons.dark_mode_rounded,
-                color: context.colorScheme.onSurfaceVariant,
-              ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Icon(
+            themeMode == ThemeMode.dark ? Icons.sunny : Icons.dark_mode_rounded,
+            color: context.colorScheme.onSurfaceVariant,
+          ),
+        ),
       ),
     );
   }

@@ -37,72 +37,74 @@ class DashboardView extends StatelessWidget {
       children: [
         CustomAdminImage(),
         const SizedBox(width: 10),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BlocBuilder<GetUserDataCubit, GetUserDataState>(
-              builder: (context, state) {
-                if (state is SuccessGetUserDataState) {
-                  return Row(
-                    children: [
-                      Text(
-                        LocaleKeys.dashboard_welcomeBack.tr(
-                          context: context,
-                          namedArgs: {'name': state.userEntity.name},
-                        ),
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: context.colors.textHint,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              BlocBuilder<GetUserDataCubit, GetUserDataState>(
+                builder: (context, state) {
+                  if (state is SuccessGetUserDataState) {
+                    return Text(
+                      maxLines: 1,
+                      LocaleKeys.dashboard_welcomeBack.tr(
+                        context: context,
+                        namedArgs: {'name': state.userEntity.name},
+                      ),
+                      style: TextStyle(
+                        overflow: TextOverflow.ellipsis,
+                        fontSize: 12,
+                        color: context.colors.textHint,
+                      ),
+                    );
+                  }
+                  return Skeletonizer(
+                    child: Text(
+                      LocaleKeys.dashboard_welcomeLoading.tr(),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: context.colors.textHint,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 6),
+              FittedBox(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      LocaleKeys.dashboard_title.tr(),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: context.colorScheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: ShapeDecoration(
+                        color: context.colorScheme.primaryContainer,
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(color: context.colors.primaryBorder),
+                          borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                    ],
-                  );
-                }
-                return Skeletonizer(
-                  child: Text(
-                    LocaleKeys.dashboard_welcomeLoading.tr(),
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: context.colors.textHint,
+                      child: Text(
+                        LocaleKeys.dashboard_role.tr(context: context),
+                        style: TextStyle(
+                          color: context.colorScheme.primary,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 6),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  LocaleKeys.dashboard_title.tr(),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: context.colorScheme.onSurface,
-                  ),
+                  ],
                 ),
-                const SizedBox(width: 15),
-                Container(
-                  padding: EdgeInsets.all(5),
-                  decoration: ShapeDecoration(
-                    color: context.colorScheme.primaryContainer,
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: context.colors.primaryBorder),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
-                  child: Text(
-                    LocaleKeys.dashboard_role.tr(context: context),
-                    style: TextStyle(
-                      color: context.colorScheme.primary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ],
     ),

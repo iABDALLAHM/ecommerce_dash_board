@@ -1,3 +1,4 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_dash_board/constants.dart';
 import 'package:ecommerce_dash_board/core/cubits/change_theme_cubit/change_theme_cubit.dart';
@@ -20,6 +21,18 @@ void main() async {
   await Supabase.initialize(url: kSupabaseUrl, anonKey: kSupabaseApiKey);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   initGetIt();
+  // runApp(
+  //   DevicePreview(
+  //     enabled: true,
+  //     builder: (context) => EasyLocalization(
+  //       supportedLocales: [Locale("ar"), Locale("en")],
+  //       path: 'assets/translations',
+  //       fallbackLocale: Locale("ar"),
+  //       assetLoader: CodegenLoader(),
+  //       child: EcommerceDashboard(),
+  //     ),
+  //   ),
+  // );
   runApp(
     EasyLocalization(
       supportedLocales: [Locale("ar"), Locale("en")],

@@ -46,6 +46,8 @@ class ShowSignOutDialog extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Container(
+              width: 60,
+              height: 60,
               padding: EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: context.colors.primarySurface,
@@ -66,9 +68,11 @@ class ShowSignOutDialog extends StatelessWidget {
             ),
             const SizedBox(height: 7),
             Text(
+              maxLines: 2,
               textAlign: TextAlign.center,
               LocaleKeys.dashboard_signOutDialog_message.tr(),
               style: AppStyles.textStyle13Regular.copyWith(
+                overflow: TextOverflow.ellipsis,
                 color: context.colorScheme.onSurfaceVariant,
               ),
             ),
@@ -89,9 +93,11 @@ class ShowSignOutDialog extends StatelessWidget {
                       onPressed: () {
                         context.read<SignOutCubit>().signOut();
                       },
-                      child: Text(
-                        LocaleKeys.common_confirm.tr(),
-                        style: AppStyles.textStyle13Bold,
+                      child: FittedBox(
+                        child: Text(
+                          LocaleKeys.common_confirm.tr(),
+                          style: AppStyles.textStyle13Bold,
+                        ),
                       ),
                     ),
                   ),
@@ -116,15 +122,18 @@ class ShowSignOutDialog extends StatelessWidget {
                             context.colorScheme.surfaceContainerLowest,
                         foregroundColor: context.colorScheme.primary,
                       ),
-                      child: Text(
-                        LocaleKeys.dashboard_signOutDialog_decline.tr(),
-                        style: AppStyles.textStyle13Bold,
+                      child: FittedBox(
+                        child: Text(
+                          LocaleKeys.dashboard_signOutDialog_decline.tr(),
+                          style: AppStyles.textStyle13Bold,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ],
             ),
+            const SizedBox(height: 12),
           ],
         ),
       ),

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ecommerce_dash_board/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/utils/app_routes.dart';
@@ -33,6 +35,8 @@ class _DashBoardBodyState extends State<DashBoardBody> {
 
   @override
   Widget build(BuildContext context) {
+    log(MediaQuery.of(context).size.width.toString());
+    log(MediaQuery.of(context).orientation.name.toString());
     return DashboardBlocListener(
       child: BlocBuilder<SignOutCubit, SignOutStates>(
         builder: (context, state) {
@@ -44,89 +48,95 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
                     BlocBuilder<GetOrdersCubit, GetOrdersStates>(
                       builder: (context, state) {
                         if (state is GetOrdersSuccessState) {
-                          return Row(
-                            children: [
-                              Expanded(
-                                child: StateCard(
-                                  onTap: () {
-                                    if (state.todayOrders.isNotEmpty) {
-                                      context.push(AppRoutes.orders);
-                                    }
-                                  },
-                                  borderColor:
-                                      context.colorScheme.primaryContainer,
-                                  cardColor: context.colors.primarySurface,
-                                  title: LocaleKeys.dashboard_todayOrders.tr(
-                                    context: context,
+                          return IntrinsicHeight(
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: StateCard(
+                                    onTap: () {
+                                      if (state.todayOrders.isNotEmpty) {
+                                        context.push(AppRoutes.orders);
+                                      }
+                                    },
+                                    borderColor:
+                                        context.colorScheme.primaryContainer,
+                                    cardColor: context.colors.primarySurface,
+                                    title: LocaleKeys.dashboard_todayOrders.tr(
+                                      context: context,
+                                    ),
+                                    stateIcon: Icon(
+                                      Icons.shopping_bag_outlined,
+                                      color: context.colorScheme.primary,
+                                    ),
+                                    iconBackgroundColor:
+                                        context.colorScheme.primaryContainer,
+                                    subTitle: state.todayOrders.length
+                                        .toString(),
                                   ),
-                                  stateIcon: Icon(
-                                    Icons.shopping_bag_outlined,
-                                    color: context.colorScheme.primary,
-                                  ),
-                                  iconBackgroundColor:
-                                      context.colorScheme.primaryContainer,
-                                  subTitle: state.todayOrders.length.toString(),
                                 ),
-                              ),
-                              Expanded(
-                                child: StateCard(
-                                  borderColor: context.colors.pending.border,
-                                  cardColor: context.colors.pending.surface,
-                                  title: LocaleKeys.dashboard_totalProducts
-                                      .tr(),
-                                  stateIcon: Icon(
-                                    Icons.view_in_ar_outlined,
-                                    color: context.colors.pending.text,
+                                Expanded(
+                                  child: StateCard(
+                                    borderColor: context.colors.pending.border,
+                                    cardColor: context.colors.pending.surface,
+                                    title: LocaleKeys.dashboard_totalProducts
+                                        .tr(),
+                                    stateIcon: Icon(
+                                      Icons.view_in_ar_outlined,
+                                      color: context.colors.pending.text,
+                                    ),
+                                    iconBackgroundColor:
+                                        context.colors.pending.border,
+                                    subTitle: state.allOrders.length.toString(),
+                                    onTap: () {},
                                   ),
-                                  iconBackgroundColor:
-                                      context.colors.pending.border,
-                                  subTitle: state.allOrders.length.toString(),
-                                  onTap: () {},
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           );
                         }
                         return Skeletonizer(
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: StateCard(
-                                  borderColor:
-                                      context.colorScheme.primaryContainer,
-                                  cardColor: context.colors.primarySurface,
-                                  title: LocaleKeys.dashboard_todayOrders.tr(),
-                                  stateIcon: Icon(
-                                    Icons.shopping_bag_outlined,
-                                    color: context.colorScheme.primary,
+                          child: IntrinsicHeight(
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: StateCard(
+                                    borderColor:
+                                        context.colorScheme.primaryContainer,
+                                    cardColor: context.colors.primarySurface,
+                                    title: LocaleKeys.dashboard_todayOrders
+                                        .tr(),
+                                    stateIcon: Icon(
+                                      Icons.shopping_bag_outlined,
+                                      color: context.colorScheme.primary,
+                                    ),
+                                    iconBackgroundColor:
+                                        context.colorScheme.primaryContainer,
+                                    subTitle: "",
+                                    onTap: () {},
                                   ),
-                                  iconBackgroundColor:
-                                      context.colorScheme.primaryContainer,
-                                  subTitle: "",
-                                  onTap: () {},
                                 ),
-                              ),
-                              Expanded(
-                                child: StateCard(
-                                  borderColor: context.colors.pending.border,
-                                  cardColor: context.colors.pending.surface,
-                                  title: LocaleKeys.dashboard_totalProducts
-                                      .tr(),
-                                  stateIcon: Icon(
-                                    Icons.view_in_ar_outlined,
-                                    color: context.colors.pending.text,
+                                Expanded(
+                                  child: StateCard(
+                                    borderColor: context.colors.pending.border,
+                                    cardColor: context.colors.pending.surface,
+                                    title: LocaleKeys.dashboard_totalProducts
+                                        .tr(),
+                                    stateIcon: Icon(
+                                      Icons.view_in_ar_outlined,
+                                      color: context.colors.pending.text,
+                                    ),
+                                    iconBackgroundColor:
+                                        context.colors.pending.base,
+                                    subTitle: "",
+                                    onTap: () {},
                                   ),
-                                  iconBackgroundColor:
-                                      context.colors.pending.base,
-                                  subTitle: "",
-                                  onTap: () {},
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         );
                       },
@@ -201,6 +211,7 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 20),
 
                     SizedBox(
+                      height: 45,
                       width: double.infinity,
                       child: CustomSignOutButton(),
                     ),

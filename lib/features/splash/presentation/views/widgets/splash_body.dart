@@ -53,7 +53,6 @@ class _SplashBodyState extends State<SplashBody> {
               const SizedBox(height: 20),
               FittedBox(
                 fit: BoxFit.scaleDown,
-          
                 child: Text(
                   textAlign: TextAlign.center,
                   LocaleKeys.splash_title.tr(),

@@ -113,9 +113,8 @@ class UserFoundStatusCard extends StatelessWidget {
                           width: 1.5,
                         ),
                       ),
-                      child: Icon(
-                        Icons.person,
-                        color: context.colorScheme.onPrimaryContainer,
+                      child: ClipOval(
+                        child: Image.network(userEntity.userImage),
                       ),
                     ),
                     const SizedBox(width: 12),

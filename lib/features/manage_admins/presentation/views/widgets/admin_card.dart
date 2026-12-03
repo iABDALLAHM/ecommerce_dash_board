@@ -35,7 +35,7 @@ class AdminCard extends StatelessWidget {
                 width: 1.5,
               ),
             ),
-            child: Icon(Icons.person),
+            child: ClipOval(child: Image.network(adminEntity.userImage)),
           ),
           const SizedBox(width: 12),
           Expanded(

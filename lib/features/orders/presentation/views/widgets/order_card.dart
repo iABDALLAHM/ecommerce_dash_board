@@ -1,8 +1,5 @@
-import 'dart:developer';
-
 import 'package:ecommerce_dash_board/core/function/get_specific_date.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/order_and_user_entity/order_and_user_entity.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/views/widgets/address_details.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/views/widgets/order_details.dart';
@@ -34,7 +31,6 @@ class _OrderCardState extends State<OrderCard> {
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
-    log(width.toString() + "here");
     return Container(
       margin: EdgeInsets.only(bottom: 10),
       padding: EdgeInsets.all(17),
@@ -54,7 +50,7 @@ class _OrderCardState extends State<OrderCard> {
               children: [
                 Text(
                   LocaleKeys.orders_statusLabel.tr(),
-                  style: AppStyles.textStyle13Bold.copyWith(
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
                     color: context.colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -89,7 +85,7 @@ class _OrderCardState extends State<OrderCard> {
             children: [
               Text(
                 LocaleKeys.orders_userId.tr(),
-                style: AppStyles.textStyle13Regular.copyWith(
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -105,7 +101,7 @@ class _OrderCardState extends State<OrderCard> {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       widget.orderAndUserEntity.userEntity.uId,
-                      style: AppStyles.textStyle13Bold.copyWith(
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: context.colors.textBody,
                       ),
                     ),
@@ -184,7 +180,7 @@ class _OrderCardState extends State<OrderCard> {
                     const SizedBox(height: 14),
                     Text(
                       LocaleKeys.orders_items.tr(),
-                      style: AppStyles.textStyle13Bold.copyWith(
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: context.colorScheme.onSurface,
                       ),
                     ),

@@ -1,4 +1,3 @@
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_arrow_back.dart';
 import 'package:ecommerce_dash_board/features/add_notification/presentation/views/widgets/add_notification_body.dart';
 import 'package:ecommerce_dash_board/features/add_notification/presentation/views/widgets/add_notification_view_bloc_provider.dart';
@@ -25,7 +24,7 @@ class AddNotificationView extends StatelessWidget {
       leading: CustomArrowBack(),
       title: Text(
         LocaleKeys.addNotification_title.tr(),
-        style: AppStyles.textStyle23Bold,
+        style: Theme.of(context).textTheme.titleMedium,
       ),
     );
   }

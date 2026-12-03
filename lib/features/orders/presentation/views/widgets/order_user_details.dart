@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/entities/user_entity/user_entity.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -47,8 +46,7 @@ class OrderUserDetails extends StatelessWidget {
                 FittedBox(
                   child: Text(
                     LocaleKeys.orders_user_orderFrom.tr(),
-                    style: TextStyle(
-                      fontSize: 11,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: context.colors.textHint,
                     ),
                   ),
@@ -58,13 +56,13 @@ class OrderUserDetails extends StatelessWidget {
                     children: [
                       Text(
                         "${LocaleKeys.orders_user_name.tr()}: ",
-                        style: AppStyles.textStyle13Bold.copyWith(
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           color: context.colorScheme.onSurface,
                         ),
                       ),
                       Text(
                         userEntity.name,
-                        style: AppStyles.textStyle13Bold.copyWith(
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           color: context.colors.primaryDark,
                         ),
                       ),
@@ -76,15 +74,13 @@ class OrderUserDetails extends StatelessWidget {
                     children: [
                       Text(
                         "${LocaleKeys.common_email.tr()}: ",
-                        style: TextStyle(
-                          fontSize: 11,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: context.colors.textHint,
                         ),
                       ),
                       Text(
                         userEntity.email,
-                        style: TextStyle(
-                          fontSize: 12,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: context.colors.primaryDark,
                         ),
                       ),

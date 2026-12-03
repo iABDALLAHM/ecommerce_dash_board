@@ -58,10 +58,9 @@ class OrdersRepositoryImplementation implements OrderRepository {
       var result = await databaseService.getDocumentId(
         path: BackendEndPoints.ordersCollection,
         query: QueryParams(
-          condition: QueryCondition(
-            field: "orderNumber",
-            isEqualTo: orderNumber,
-          ),
+          conditions: [
+            QueryCondition(field: "orderNumber", isEqualTo: orderNumber),
+          ],
         ),
       );
 

@@ -17,7 +17,12 @@ class CustomAddProductButton extends StatelessWidget {
       label: FittedBox(
         fit: BoxFit.scaleDown,
 
-        child: Text(LocaleKeys.addProduct_addButton.tr()),
+        child: Text(
+          LocaleKeys.addProduct_addButton.tr(),
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+            color: context.colorScheme.onPrimary,
+          ),
+        ),
       ),
       icon: FittedBox(
         fit: BoxFit.scaleDown,

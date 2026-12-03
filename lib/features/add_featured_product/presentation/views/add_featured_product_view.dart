@@ -1,4 +1,3 @@
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_arrow_back.dart';
 import 'package:ecommerce_dash_board/features/add_featured_product/presentation/views/widgets/add_featured_product_bloc_provider.dart';
 import 'package:ecommerce_dash_board/features/add_featured_product/presentation/views/widgets/add_featured_product_body.dart';
@@ -12,16 +11,19 @@ class AddFeaturedProductView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AddFeaturedProductBlocProvider(
-      child: Scaffold(appBar: buildAppBar(), body: AddFeaturedProductBody()),
+      child: Scaffold(
+        appBar: buildAppBar(context),
+        body: AddFeaturedProductBody(),
+      ),
     );
   }
 
-  AppBar buildAppBar() {
+  AppBar buildAppBar(BuildContext context) {
     return AppBar(
       leading: CustomArrowBack(),
       title: Text(
         LocaleKeys.addFeaturedProduct_title.tr(),
-        style: AppStyles.textStyle16Bold,
+        style: Theme.of(context).textTheme.titleMedium,
       ),
       centerTitle: true,
     );

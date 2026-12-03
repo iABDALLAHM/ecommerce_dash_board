@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextFormField extends StatelessWidget {
@@ -10,6 +9,7 @@ class CustomTextFormField extends StatelessWidget {
     this.maxLines = 1,
     this.inputType = TextInputType.text,
     this.prefixIcon,
+    this.controller,
   });
 
   final String hintText;
@@ -17,10 +17,13 @@ class CustomTextFormField extends StatelessWidget {
   final int maxLines;
   final TextInputType inputType;
   final Widget? prefixIcon;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: controller,
+      style: Theme.of(context).textTheme.labelLarge,
       textInputAction: TextInputAction.next,
       keyboardType: inputType,
       maxLines: maxLines,
@@ -32,13 +35,14 @@ class CustomTextFormField extends StatelessWidget {
         return null;
       },
       decoration: InputDecoration(
+        contentPadding: EdgeInsets.all(15),
         hintMaxLines: 1,
         prefixIcon: prefixIcon,
         errorStyle: TextStyle(fontSize: 0),
         filled: true,
         fillColor: context.colorScheme.surfaceContainerLowest,
         hintText: hintText,
-        hintStyle: AppStyles.textStyle13Bold.copyWith(
+        hintStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
           color: context.colorScheme.onSurfaceVariant,
         ),
         border: buildOutlineInputBorder(

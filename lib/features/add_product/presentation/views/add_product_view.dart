@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_arrow_back.dart';
 import 'package:ecommerce_dash_board/features/add_product/presentation/views/widgets/add_product_body.dart';
 import 'package:ecommerce_dash_board/features/add_product/presentation/views/widgets/add_product_view_bloc_provider.dart';
@@ -26,9 +25,7 @@ class AddProductView extends StatelessWidget {
     leading: CustomArrowBack(),
     title: Text(
       LocaleKeys.addProduct_title.tr(),
-      style: AppStyles.textStyle23Bold.copyWith(
-        color: context.colorScheme.onSurface,
-      ),
+      style: Theme.of(context).textTheme.titleMedium,
     ),
   );
 }

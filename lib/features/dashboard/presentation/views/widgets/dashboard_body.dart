@@ -36,7 +36,6 @@ class _DashBoardBodyState extends State<DashBoardBody> {
   @override
   Widget build(BuildContext context) {
     log(MediaQuery.of(context).size.width.toString());
-    log(MediaQuery.of(context).orientation.name.toString());
     return DashboardBlocListener(
       child: BlocBuilder<SignOutCubit, SignOutStates>(
         builder: (context, state) {
@@ -144,11 +143,7 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                     const SizedBox(height: 20),
                     Text(
                       LocaleKeys.dashboard_actionsTitle.tr(),
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                        color: context.colorScheme.onSurface,
-                      ),
+                      style: Theme.of(context).textTheme.titleSmall,
                     ),
                     const SizedBox(height: 15),
 
@@ -208,6 +203,21 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                       icon: Icons.campaign_outlined,
                     ),
 
+                    const SizedBox(height: 10),
+
+                    CustomActionCard(
+                      color: context.colors.manageAdminsBg,
+                      iconColor: context.colors.primaryDark,
+                      title: LocaleKeys.dashboard_actions_manageAdmins.tr(),
+                      subTitle: LocaleKeys
+                          .dashboard_actions_manageAdminsDescription
+                          .tr(),
+                      onTap: () {
+                        context.push(AppRoutes.manageAdmins);
+                      },
+                      icon: Icons.verified_user_outlined,
+                    ),
+
                     const SizedBox(height: 20),
 
                     SizedBox(
@@ -215,7 +225,7 @@ class _DashBoardBodyState extends State<DashBoardBody> {
                       width: double.infinity,
                       child: CustomSignOutButton(),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),

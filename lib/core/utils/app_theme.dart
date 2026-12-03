@@ -6,6 +6,18 @@ abstract class AppTheme {
   static const _seedColor = Color(0xFF059669);
 
   static final ThemeData lightTheme = ThemeData(
+    textTheme: TextTheme(
+      headlineMedium: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+      titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+      bodyLarge: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+      bodyMedium: TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
+      bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
+      labelLarge: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      labelSmall: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+    ),
     fontFamily: kFontFamily,
     colorScheme: ColorScheme.fromSeed(
       brightness: Brightness.light,
@@ -31,6 +43,18 @@ abstract class AppTheme {
 
   static final ThemeData darkTheme = ThemeData(
     fontFamily: kFontFamily,
+    textTheme: TextTheme(
+     headlineMedium: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+      titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+      bodyLarge: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+      bodyMedium: TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
+      bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
+      labelLarge: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      labelSmall: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+    ),
     colorScheme: ColorScheme.fromSeed(
       brightness: Brightness.dark,
       seedColor: _seedColor,

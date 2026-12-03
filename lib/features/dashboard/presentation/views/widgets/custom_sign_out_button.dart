@@ -35,7 +35,12 @@ class CustomSignOutButton extends StatelessWidget {
       },
       label: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(LocaleKeys.dashboard_signOut.tr(context: context)),
+        child: Text(
+          LocaleKeys.dashboard_signOut.tr(context: context),
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            color: context.colors.cancelled.text,
+          ),
+        ),
       ),
       icon: FittedBox(
         fit: BoxFit.scaleDown,

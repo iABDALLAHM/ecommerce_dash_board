@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_password_field.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_text_form_field.dart';
 import 'package:ecommerce_dash_board/features/auth/presentation/cubits/login_cubit/login_cubit.dart';
@@ -38,7 +37,7 @@ class _LoginCardState extends State<LoginCard> {
           children: [
             Text(
               LocaleKeys.common_email.tr(context: context),
-              style: AppStyles.textStyle13Bold,
+              style: Theme.of(context).textTheme.labelLarge,
             ),
             const SizedBox(height: 8),
             CustomTextFormField(
@@ -54,7 +53,7 @@ class _LoginCardState extends State<LoginCard> {
             const SizedBox(height: 15),
             Text(
               LocaleKeys.common_password.tr(),
-              style: AppStyles.textStyle13Bold,
+              style: Theme.of(context).textTheme.labelLarge,
             ),
             const SizedBox(height: 8),
             CustomPasswordField(
@@ -70,7 +69,9 @@ class _LoginCardState extends State<LoginCard> {
                   onPressed: () {},
                   child: Text(
                     LocaleKeys.login_forgotPassword.tr(),
-                    style: TextStyle(color: context.colorScheme.primary),
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: context.colorScheme.primary,
+                    ),
                   ),
                 ),
               ],
@@ -102,7 +103,9 @@ class _LoginCardState extends State<LoginCard> {
                 },
                 child: Text(
                   LocaleKeys.login_loginButton.tr(),
-                  style: AppStyles.textStyle13Bold,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: context.colorScheme.onPrimary,
+                  ),
                 ),
               ),
             ),

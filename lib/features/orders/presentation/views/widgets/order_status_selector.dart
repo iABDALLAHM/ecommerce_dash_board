@@ -41,7 +41,6 @@ class OrderStatusSelector extends StatelessWidget {
         return statuses.map((status) {
           final itemStyle = getStatusStyle(status: status, context: context);
           final isDone = isStatusCompleted(status: status);
-          final isSelected = (status == currentStatus);
           return PopupMenuItem<String>(
             onTap: () {
               if (status == "تم قبول الطلب") {
@@ -86,12 +85,11 @@ class OrderStatusSelector extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   _localizedStatus(status),
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
                     color: context.colorScheme.onSurface,
                   ),
                 ),
+                const SizedBox(width: 10),
                 if (isDone)
                   Icon(
                     Icons.check_rounded,
@@ -128,11 +126,9 @@ class OrderStatusSelector extends StatelessWidget {
                 LocaleKeys.orders_status_current.tr(
                   namedArgs: {'status': _localizedStatus(currentStatus)},
                 ),
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: style.textColor,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.labelLarge?.copyWith(color: style.textColor),
               ),
               const SizedBox(width: 8),
               Icon(

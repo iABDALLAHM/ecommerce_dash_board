@@ -1,10 +1,11 @@
-import 'package:device_preview/device_preview.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_dash_board/constants.dart';
+import 'package:device_preview/device_preview.dart';
 import 'package:ecommerce_dash_board/core/cubits/change_theme_cubit/change_theme_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/change_theme_cubit/change_theme_state.dart';
 import 'package:ecommerce_dash_board/core/services/get_it_service/get_it_service.dart';
 import 'package:ecommerce_dash_board/core/utils/app_routes.dart';
+import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/utils/app_theme.dart';
 import 'package:ecommerce_dash_board/firebase_options.dart';
 import 'package:ecommerce_dash_board/generated/codegen_loader.g.dart';
@@ -56,6 +57,20 @@ class EcommerceDashboard extends StatelessWidget {
           return BlocBuilder<ChangeThemeCubit, ChangeThemeState>(
             builder: (context, state) {
               return MaterialApp.router(
+                builder: (context, child) {
+                  final double scaleFactor = getScaleFactor(
+                    context: context,
+                  ).clamp(0.8, 1.2);
+                  final theme = Theme.of(context);
+                  return Theme(
+                    data: theme.copyWith(
+                      textTheme: theme.textTheme.apply(
+                        fontSizeFactor: scaleFactor,
+                      ),
+                    ),
+                    child: child!,
+                  );
+                },
                 theme: AppTheme.lightTheme,
                 darkTheme: AppTheme.darkTheme,
                 themeMode: state.currentTheme,

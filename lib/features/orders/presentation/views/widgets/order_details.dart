@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class OrderDetails extends StatelessWidget {
@@ -19,11 +18,11 @@ class OrderDetails extends StatelessWidget {
         children: [
           Text(
             title,
-            style: AppStyles.textStyle13Regular.copyWith(
-              color: context.colors.textHint,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: context.colors.textHint),
           ),
-          Text(subTitle, style: AppStyles.textStyle13Bold),
+          Text(subTitle, style: Theme.of(context).textTheme.labelLarge),
         ],
       ),
     );

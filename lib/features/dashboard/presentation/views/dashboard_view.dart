@@ -50,21 +50,13 @@ class DashboardView extends StatelessWidget {
                         context: context,
                         namedArgs: {'name': state.userEntity.name},
                       ),
-                      style: TextStyle(
-                        overflow: TextOverflow.ellipsis,
-                        fontSize: 12,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: context.colors.textHint,
                       ),
                     );
                   }
                   return Skeletonizer(
-                    child: Text(
-                      LocaleKeys.dashboard_welcomeLoading.tr(),
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: context.colors.textHint,
-                      ),
-                    ),
+                    child: Text(LocaleKeys.dashboard_welcomeLoading.tr()),
                   );
                 },
               ),
@@ -75,11 +67,7 @@ class DashboardView extends StatelessWidget {
                   children: [
                     Text(
                       LocaleKeys.dashboard_title.tr(),
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: context.colorScheme.onSurface,
-                      ),
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(width: 6),
                     Container(
@@ -93,10 +81,8 @@ class DashboardView extends StatelessWidget {
                       ),
                       child: Text(
                         LocaleKeys.dashboard_role.tr(context: context),
-                        style: TextStyle(
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           color: context.colorScheme.primary,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),

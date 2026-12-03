@@ -41,6 +41,8 @@ abstract class  LocaleKeys {
   static const dashboard_actions_featuredProductsDescription = 'dashboard.actions.featuredProductsDescription';
   static const dashboard_actions_sendNotification = 'dashboard.actions.sendNotification';
   static const dashboard_actions_sendNotificationDescription = 'dashboard.actions.sendNotificationDescription';
+  static const dashboard_actions_manageAdmins = 'dashboard.actions.manageAdmins';
+  static const dashboard_actions_manageAdminsDescription = 'dashboard.actions.manageAdminsDescription';
   static const dashboard_actions = 'dashboard.actions';
   static const dashboard_signOut = 'dashboard.signOut';
   static const dashboard_signOutDialog_title = 'dashboard.signOutDialog.title';
@@ -175,5 +177,32 @@ abstract class  LocaleKeys {
   static const secureStorage_messages_saveData = 'secureStorage.messages.saveData';
   static const secureStorage_messages = 'secureStorage.messages';
   static const secureStorage = 'secureStorage';
+  static const manageAdmins_title = 'manageAdmins.title';
+  static const manageAdmins_promoteUser_title = 'manageAdmins.promoteUser.title';
+  static const manageAdmins_promoteUser_description = 'manageAdmins.promoteUser.description';
+  static const manageAdmins_promoteUser_paste = 'manageAdmins.promoteUser.paste';
+  static const manageAdmins_promoteUser_verificationNote = 'manageAdmins.promoteUser.verificationNote';
+  static const manageAdmins_promoteUser_searchAndPromote = 'manageAdmins.promoteUser.searchAndPromote';
+  static const manageAdmins_promoteUser = 'manageAdmins.promoteUser';
+  static const manageAdmins_currentAdmins_title = 'manageAdmins.currentAdmins.title';
+  static const manageAdmins_currentAdmins_description = 'manageAdmins.currentAdmins.description';
+  static const manageAdmins_currentAdmins = 'manageAdmins.currentAdmins';
+  static const manageAdmins_adminsList_title = 'manageAdmins.adminsList.title';
+  static const manageAdmins_adminsList_count = 'manageAdmins.adminsList.count';
+  static const manageAdmins_adminsList_activeAccounts = 'manageAdmins.adminsList.activeAccounts';
+  static const manageAdmins_adminsList_fullAccess = 'manageAdmins.adminsList.fullAccess';
+  static const manageAdmins_adminsList_empty = 'manageAdmins.adminsList.empty';
+  static const manageAdmins_adminsList_userAdded = 'manageAdmins.adminsList.userAdded';
+  static const manageAdmins_adminsList_userAlreadyAdmin = 'manageAdmins.adminsList.userAlreadyAdmin';
+  static const manageAdmins_adminsList = 'manageAdmins.adminsList';
+  static const manageAdmins_resultsTitle = 'manageAdmins.resultsTitle';
+  static const manageAdmins_previewStates = 'manageAdmins.previewStates';
+  static const manageAdmins_userId = 'manageAdmins.userId';
+  static const manageAdmins_userFound = 'manageAdmins.userFound';
+  static const manageAdmins_userNotFound = 'manageAdmins.userNotFound';
+  static const manageAdmins_confirmPromotion = 'manageAdmins.confirmPromotion';
+  static const manageAdmins_messages_checkAdminPermissions = 'manageAdmins.messages.checkAdminPermissions';
+  static const manageAdmins_messages = 'manageAdmins.messages';
+  static const manageAdmins = 'manageAdmins';
 
 }

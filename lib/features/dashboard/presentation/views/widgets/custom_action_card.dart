@@ -45,17 +45,13 @@ class CustomActionCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-                ),
+                Text(title, style: Theme.of(context).textTheme.labelLarge),
                 const SizedBox(height: 5),
                 Text(
                   subTitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: context.colors.textHint,
                   ),
                 ),

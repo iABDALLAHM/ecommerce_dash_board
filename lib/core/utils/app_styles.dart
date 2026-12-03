@@ -38,3 +38,32 @@ abstract class AppStyles {
     fontWeight: FontWeight.w700,
   );
 }
+
+// scale Factor for each platform
+// responsive font size
+// (min , max)
+
+double getResponsiveFontSize({
+  required double baseFontSize,
+  required BuildContext context,
+}) {
+  double scaleFactor = getScaleFactor(context: context);
+  double responsiveFontSize = baseFontSize * scaleFactor;
+  double lowerLimit = baseFontSize * .8;
+  double upperLimit = baseFontSize * 1.2;
+  print(
+    "base font Size $baseFontSize ,lowerLimit = $lowerLimit ,upperLimit =  $upperLimit ,responsive fontSize $responsiveFontSize   ,final fontSize ${responsiveFontSize.clamp(lowerLimit, upperLimit)}",
+  );
+  return responsiveFontSize.clamp(lowerLimit, upperLimit);
+}
+
+double getScaleFactor({required BuildContext context}) {
+  double width = MediaQuery.sizeOf(context).width;
+  if (width < 600) {
+    return width / 400;
+  } else if (width < 900) {
+    return width / 700;
+  } else {
+    return width / 1000;
+  }
+}

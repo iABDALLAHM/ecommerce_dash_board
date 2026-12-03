@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomLanguageButton extends StatelessWidget {
@@ -28,7 +27,7 @@ class CustomLanguageButton extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             isArabic ? "EN" : "عربي",
-            style: AppStyles.textStyle13Bold.copyWith(
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
               color: context.colorScheme.onSurfaceVariant,
             ),
           ),

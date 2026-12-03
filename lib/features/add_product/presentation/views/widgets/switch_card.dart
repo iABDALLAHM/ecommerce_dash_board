@@ -27,10 +27,16 @@ class _SwitchCardState extends State<SwitchCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(LocaleKeys.addProduct_organic.tr()),
+                Text(
+                  LocaleKeys.addProduct_organic.tr(),
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
                 const SizedBox(height: 6),
                 Text(
                   LocaleKeys.addProduct_organicDescription.tr(),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
                   maxLines: 2,
                 ),
               ],

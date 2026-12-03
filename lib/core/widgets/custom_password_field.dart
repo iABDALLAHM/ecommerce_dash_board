@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomPasswordField extends StatefulWidget {
@@ -14,6 +13,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      style: Theme.of(context).textTheme.labelLarge,
       textInputAction: TextInputAction.next,
       onSaved: widget.onSaved,
       obscureText: isVisible,
@@ -25,6 +25,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
         }
       },
       decoration: InputDecoration(
+        contentPadding: EdgeInsets.all(15),
         errorStyle: TextStyle(fontSize: 0),
         filled: true,
         fillColor: context.colorScheme.surfaceContainerLowest,
@@ -48,7 +49,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                 ),
         ),
         hintText: "••••••••",
-        hintStyle: AppStyles.textStyle13Bold.copyWith(
+        hintStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
           color: context.colorScheme.onSurfaceVariant,
         ),
         border: buildOutlineInputBorder(

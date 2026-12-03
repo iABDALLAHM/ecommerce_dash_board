@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/shipping_address_entity/shipping_address_entity.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -30,7 +29,7 @@ class AddressDetails extends StatelessWidget {
               const SizedBox(width: 5),
               Text(
                 LocaleKeys.orders_address_title.tr(),
-                style: AppStyles.textStyle13Bold.copyWith(
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: context.colors.shipped.text,
                 ),
               ),
@@ -47,13 +46,13 @@ class AddressDetails extends StatelessWidget {
               children: [
                 TextSpan(
                   text: "${LocaleKeys.orders_address_address.tr()}: ",
-                  style: AppStyles.textStyle13Regular.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: context.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 TextSpan(
                   text: shippingAddressEntity.address,
-                  style: AppStyles.textStyle13Regular.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: context.colors.textBody,
                   ),
                 ),
@@ -70,13 +69,13 @@ class AddressDetails extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: "${LocaleKeys.orders_address_apartment.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
                       text: shippingAddressEntity.addressDetails,
-                      style: AppStyles.textStyle13Regular.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: context.colors.textBody,
                       ),
                     ),
@@ -89,13 +88,13 @@ class AddressDetails extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: "${LocaleKeys.orders_address_city.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
                       text: shippingAddressEntity.city,
-                      style: AppStyles.textStyle13Regular.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: context.colors.textBody,
                       ),
                     ),
@@ -117,13 +116,13 @@ class AddressDetails extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: "${LocaleKeys.orders_address_recipient.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
                       text: shippingAddressEntity.name,
-                      style: AppStyles.textStyle13Bold.copyWith(
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: context.colors.textBody,
                       ),
                     ),
@@ -136,13 +135,13 @@ class AddressDetails extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: "${LocaleKeys.orders_address_phone.tr()}: ",
-                      style: AppStyles.textStyle13Regular.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                     TextSpan(
                       text: shippingAddressEntity.phone,
-                      style: AppStyles.textStyle13Bold.copyWith(
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: context.colors.textBody,
                       ),
                     ),

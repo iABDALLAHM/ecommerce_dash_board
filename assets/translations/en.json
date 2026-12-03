@@ -41,7 +41,9 @@
       "featuredProducts": "Featured Products",
       "featuredProductsDescription": "Update promotional banners on the homepage",
       "sendNotification": "Send Promotional Notification",
-      "sendNotificationDescription": "Send marketing messages and alerts to all users"
+      "sendNotificationDescription": "Send marketing messages and alerts to all users",
+      "manageAdmins": "Manage Admins",
+      "manageAdminsDescription": "Promote users by email and grant them admin permissions"
     },
     "signOut": "Sign out of the dashboard",
     "signOutDialog": {
@@ -194,6 +196,38 @@
       "deleteData": "Unable to delete data from secure storage",
       "getData": "Unable to retrieve data from secure storage",
       "saveData": "Unable to save data to secure storage"
+    }
+  },
+  "manageAdmins": {
+    "title": "Manage Admins",
+    "promoteUser": {
+      "title": "Promote a User by Email",
+      "description": "Enter a registered user's email to find their account and grant admin access",
+      "paste": "Paste",
+      "verificationNote": "The account will be verified before an admin permission record is created",
+      "searchAndPromote": "Find and Promote to Admin"
+    },
+    "currentAdmins": {
+      "title": "View Current Admins",
+      "description": "Browse accounts with admin permissions ({count} admins)"
+    },
+    "adminsList": {
+      "title": "Current Admins",
+      "count": "{count} admins",
+      "activeAccounts": "Active Accounts",
+      "fullAccess": "Full Access",
+      "empty": "There are no admins yet",
+      "userAdded": "Admin added successfully",
+      "userAlreadyAdmin": "This user is already an admin"
+    },
+    "resultsTitle": "Search and Verification Results",
+    "previewStates": "Preview States",
+    "userId": "User ID: {id}",
+    "userFound": "User Found",
+    "userNotFound": "No user was found with this email address",
+    "confirmPromotion": "Confirm User Promotion to Admin",
+    "messages": {
+      "checkAdminPermissions": "An error occurred while checking the user's admin permissions"
     }
   }
 }

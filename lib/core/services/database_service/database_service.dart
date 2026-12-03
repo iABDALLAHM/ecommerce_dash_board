@@ -1,6 +1,16 @@
 import 'package:ecommerce_dash_board/core/models/query_prams.dart';
 
 abstract class DatabaseService {
+  Future<dynamic> getQueryData({
+    required String path,
+    required QueryParams query,
+  });
+
+  Future<bool> checkIfDataExists({
+    required String path,
+    required String documentId,
+  });
+
   Future<void> addData({
     required String path,
     required Map<String, dynamic> data,

@@ -2,7 +2,6 @@ import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_cubit
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_state.dart';
 import 'package:ecommerce_dash_board/core/function/show_snack_bar.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_progress_widget.dart';
 import 'package:ecommerce_dash_board/core/widgets/custom_text_form_field.dart';
 import 'package:ecommerce_dash_board/features/add_product/add_product.dart';
@@ -69,7 +68,7 @@ class _AddProductBodyState extends State<AddProductBody> {
                     const SizedBox(height: 20),
                     Text(
                       LocaleKeys.addProduct_imageTitle.tr(),
-                      style: AppStyles.textStyle13Bold.copyWith(
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: context.colors.textBody,
                       ),
                     ),
@@ -92,6 +91,9 @@ class _AddProductBodyState extends State<AddProductBody> {
                               children: [
                                 Text(
                                   LocaleKeys.addProduct_nameAr.tr(),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -114,6 +116,9 @@ class _AddProductBodyState extends State<AddProductBody> {
                                 Text(
                                   LocaleKeys.addProduct_nameEn.tr(),
                                   maxLines: 1,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 const SizedBox(height: 6),
@@ -140,6 +145,9 @@ class _AddProductBodyState extends State<AddProductBody> {
                               children: [
                                 Text(
                                   LocaleKeys.addProduct_price.tr(),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -163,6 +171,9 @@ class _AddProductBodyState extends State<AddProductBody> {
                               children: [
                                 Text(
                                   LocaleKeys.addProduct_sku.tr(),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -189,6 +200,9 @@ class _AddProductBodyState extends State<AddProductBody> {
                               children: [
                                 Text(
                                   LocaleKeys.addProduct_expiration.tr(),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -212,6 +226,9 @@ class _AddProductBodyState extends State<AddProductBody> {
                               children: [
                                 Text(
                                   LocaleKeys.addProduct_calories.tr(),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.labelMedium,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -232,7 +249,10 @@ class _AddProductBodyState extends State<AddProductBody> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Text(LocaleKeys.addProduct_quantity.tr()),
+                    Text(
+                      LocaleKeys.addProduct_quantity.tr(),
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
                     const SizedBox(height: 6),
                     CustomTextFormField(
                       inputType: TextInputType.number,
@@ -244,7 +264,10 @@ class _AddProductBodyState extends State<AddProductBody> {
                       },
                     ),
                     const SizedBox(height: 16),
-                    Text(LocaleKeys.addProduct_description.tr()),
+                    Text(
+                      LocaleKeys.addProduct_description.tr(),
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
                     const SizedBox(height: 6),
                     CustomTextFormField(
                       maxLines: 4,

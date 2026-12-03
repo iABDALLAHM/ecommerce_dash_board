@@ -1,9 +1,7 @@
 import 'dart:io';
-
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_image_cubit/get_image_state.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -72,13 +70,13 @@ class GetProductImageCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 LocaleKeys.addProduct_selectImage.tr(),
-                style: AppStyles.textStyle13Bold.copyWith(
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: context.colorScheme.onSurface,
                 ),
               ),
               Text(
                 LocaleKeys.addProduct_imageFormat.tr(),
-                style: AppStyles.textStyle13Regular.copyWith(
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                 ),
               ),

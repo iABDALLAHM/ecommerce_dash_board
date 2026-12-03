@@ -37,6 +37,7 @@ class LoginBody extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: SingleChildScrollView(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(height: 20),
                 Row(
@@ -47,6 +48,7 @@ class LoginBody extends StatelessWidget {
                 LoginHeader(),
                 const SizedBox(height: 24),
                 LoginCard(),
+                const SizedBox(height: 50),
               ],
             ),
           ),

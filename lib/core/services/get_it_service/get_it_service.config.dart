@@ -81,6 +81,14 @@ import 'package:ecommerce_dash_board/features/dashboard/presentation/cubits/get_
     as _i401;
 import 'package:ecommerce_dash_board/features/dashboard/presentation/cubits/sign_out_cubit/sign_out_cubit.dart'
     as _i798;
+import 'package:ecommerce_dash_board/features/manage_admins/data/repositories/admins_repository/admins_repository_implementation.dart'
+    as _i563;
+import 'package:ecommerce_dash_board/features/manage_admins/domain/repositories/admins_repository/admins_repository.dart'
+    as _i148;
+import 'package:ecommerce_dash_board/features/manage_admins/presentation/cubits/admin_cubit/admin_cubit.dart'
+    as _i277;
+import 'package:ecommerce_dash_board/features/manage_admins/presentation/cubits/get_admins_cubit/get_admins_cubit.dart'
+    as _i869;
 import 'package:ecommerce_dash_board/features/orders/orders.dart' as _i236;
 import 'package:ecommerce_dash_board/features/orders/presentation/cubits/change_order_status_cubit/change_order_status_cubit.dart'
     as _i551;
@@ -172,6 +180,11 @@ extension GetItInjectableX on _i174.GetIt {
         databaseService: gh<_i110.DatabaseService>(),
       ),
     );
+    gh.lazySingleton<_i148.AdminsRepository>(
+      () => _i563.AdminsRepositoryImplementation(
+        databaseService: gh<_i110.DatabaseService>(),
+      ),
+    );
     gh.factory<_i643.GetUserDataCubit>(
       () => _i643.GetUserDataCubit(
         userRepository: gh<_i193.UserRepository>(),
@@ -199,6 +212,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i374.FeaturedProductsRepository>(
       () => _i243.FeaturedProductsRepositoryImplementation(
         databaseService: gh<_i110.DatabaseService>(),
+      ),
+    );
+    gh.factory<_i277.AdminCubit>(
+      () => _i277.AdminCubit(
+        adminsRepository: gh<_i148.AdminsRepository>(),
+        secureStorageRepository: gh<_i995.SecureStorageRepository>(),
+      ),
+    );
+    gh.factory<_i869.GetAdminsCubit>(
+      () => _i869.GetAdminsCubit(
+        adminsRepository: gh<_i148.AdminsRepository>(),
+        secureStorageRepository: gh<_i995.SecureStorageRepository>(),
       ),
     );
     gh.factory<_i378.AddProductCubit>(

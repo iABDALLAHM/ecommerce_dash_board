@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/dashboard/presentation/cubits/sign_out_cubit/sign_out_cubit.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -62,7 +61,7 @@ class ShowSignOutDialog extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               LocaleKeys.dashboard_signOutDialog_title.tr(context: context),
-              style: AppStyles.textStyle19Bold.copyWith(
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 color: context.colorScheme.onSurface,
               ),
             ),
@@ -71,7 +70,7 @@ class ShowSignOutDialog extends StatelessWidget {
               maxLines: 2,
               textAlign: TextAlign.center,
               LocaleKeys.dashboard_signOutDialog_message.tr(),
-              style: AppStyles.textStyle13Regular.copyWith(
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 overflow: TextOverflow.ellipsis,
                 color: context.colorScheme.onSurfaceVariant,
               ),
@@ -96,7 +95,8 @@ class ShowSignOutDialog extends StatelessWidget {
                       child: FittedBox(
                         child: Text(
                           LocaleKeys.common_confirm.tr(),
-                          style: AppStyles.textStyle13Bold,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: context.colorScheme.onPrimary),
                         ),
                       ),
                     ),
@@ -125,7 +125,8 @@ class ShowSignOutDialog extends StatelessWidget {
                       child: FittedBox(
                         child: Text(
                           LocaleKeys.dashboard_signOutDialog_decline.tr(),
-                          style: AppStyles.textStyle13Bold,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: context.colorScheme.primary),
                         ),
                       ),
                     ),

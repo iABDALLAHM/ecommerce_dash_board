@@ -72,4 +72,5 @@ class UserRepositoryImplementation implements UserRepository {
       return Left(ServerFailure(errorMessage: e.exceptionMeassge));
     }
   }
+
 }

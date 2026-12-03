@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/cubits/get_stream_orders_cubit/get_orders_and_user_data_cubit.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/cubits/get_stream_orders_cubit/get_orders_and_user_data_states.dart';
 import 'package:ecommerce_dash_board/features/orders/presentation/views/widgets/order_card.dart';
@@ -45,7 +44,9 @@ class OrdersBody extends StatelessWidget {
         final message = state is GetOrdersAndUserDataFailureState
             ? state.errorMessage.tr()
             : LocaleKeys.orders_empty.tr();
-        return Center(child: Text(message, style: AppStyles.textStyle16Bold));
+        return Center(
+          child: Text(message, style: Theme.of(context).textTheme.titleLarge),
+        );
       },
     );
   }

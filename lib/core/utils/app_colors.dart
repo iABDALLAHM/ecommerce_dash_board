@@ -39,6 +39,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.ordersIconBg,
     required this.featuredIconBg,
     required this.notificationsIconBg,
+    required this.manageAdminsBg,
   });
 
   // 1.1 Brand Extras
@@ -61,6 +62,7 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color ordersIconBg;
   final Color featuredIconBg;
   final Color notificationsIconBg;
+  final Color manageAdminsBg;
 
   static const light = AppColors(
     primaryDark: Color(0xFF047857),
@@ -102,6 +104,7 @@ class AppColors extends ThemeExtension<AppColors> {
     ordersIconBg: Color(0xFFDBEAFE),
     featuredIconBg: Color(0xFFFEF3C7),
     notificationsIconBg: Color(0xFFF3E8FF),
+    manageAdminsBg: Color(0xffCCFBF1),
   );
 
   static final dark = AppColors(
@@ -144,6 +147,7 @@ class AppColors extends ThemeExtension<AppColors> {
     ordersIconBg: Color(0x263B82F6),
     featuredIconBg: Color(0x26F59E0B),
     notificationsIconBg: Color(0x26A855F7),
+    manageAdminsBg: Color(0xff14B8A6).withValues(alpha: 0.15),
   );
 
   @override
@@ -157,6 +161,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? ordersIconBg,
     Color? featuredIconBg,
     Color? notificationsIconBg,
+    Color? manageAdminsBg,
     StatusColorSet? pending,
     StatusColorSet? shipped,
     StatusColorSet? delivered,
@@ -178,6 +183,7 @@ class AppColors extends ThemeExtension<AppColors> {
       ordersIconBg: ordersIconBg ?? this.ordersIconBg,
       featuredIconBg: featuredIconBg ?? this.featuredIconBg,
       notificationsIconBg: notificationsIconBg ?? this.notificationsIconBg,
+      manageAdminsBg: manageAdminsBg ?? this.manageAdminsBg,
     );
   }
 
@@ -203,6 +209,7 @@ class AppColors extends ThemeExtension<AppColors> {
         other.notificationsIconBg,
         t,
       )!,
+      manageAdminsBg: Color.lerp(manageAdminsBg, other.manageAdminsBg, t)!,
     );
   }
 }

@@ -1,5 +1,4 @@
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
-import 'package:ecommerce_dash_board/core/utils/app_styles.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/cart_item_entity/cart_item_entity.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -58,13 +57,12 @@ class OrderDetailsCard extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: "${LocaleKeys.orders_product_code.tr()}: ",
-                          style: AppStyles.textStyle13Regular.copyWith(
-                            color: context.colors.textHint,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: context.colors.textHint),
                         ),
                         TextSpan(
                           text: cartItemEntity.productEntity.productCode,
-                          style: AppStyles.textStyle13Bold,
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],
                     ),
@@ -77,13 +75,12 @@ class OrderDetailsCard extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: "${LocaleKeys.orders_product_name.tr()}: ",
-                          style: AppStyles.textStyle13Regular.copyWith(
-                            color: context.colors.textHint,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: context.colors.textHint),
                         ),
                         TextSpan(
                           text: productName,
-                          style: AppStyles.textStyle13Bold,
+                          style: Theme.of(context).textTheme.labelLarge,
                         ),
                       ],
                     ),
@@ -96,14 +93,13 @@ class OrderDetailsCard extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: "${LocaleKeys.orders_product_price.tr()}: ",
-                          style: AppStyles.textStyle13Regular.copyWith(
-                            color: context.colors.textHint,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: context.colors.textHint),
                         ),
                         TextSpan(
                           text: cartItemEntity.productEntity.productPrice
                               .toString(),
-                          style: AppStyles.textStyle13Bold,
+                          style: Theme.of(context).textTheme.labelLarge,
                         ),
                       ],
                     ),
@@ -116,13 +112,12 @@ class OrderDetailsCard extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: "${LocaleKeys.orders_product_quantity.tr()}: ",
-                          style: AppStyles.textStyle13Regular.copyWith(
-                            color: context.colors.textHint,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: context.colors.textHint),
                         ),
                         TextSpan(
                           text: cartItemEntity.quantity.toString(),
-                          style: AppStyles.textStyle13Bold,
+                          style: Theme.of(context).textTheme.labelLarge,
                         ),
                       ],
                     ),

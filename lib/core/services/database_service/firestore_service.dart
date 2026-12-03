@@ -77,20 +77,45 @@ class FirestoreService implements DatabaseService {
     try {
       Query<Map<String, dynamic>> data = _firestore.collection(path);
 
-      final condition = query.condition;
-      if (condition != null) {
-        data = data.where(condition.field, isEqualTo: condition.isEqualTo);
-      }
+      for (var condition in query.conditions!) {
+        if (condition.isGreaterThanOrEqualTo != null &&
+            condition.isLessThanOrEqualTo != null) {
+          data = data
+              .where(
+                condition.field,
+                isGreaterThanOrEqualTo: condition.isGreaterThanOrEqualTo,
+              )
+              .where(
+                condition.field,
+                isLessThanOrEqualTo: condition.isLessThanOrEqualTo,
+              );
+        }
 
-      if (condition != null) {
-        data = data.where(condition.field, whereIn: condition.whereIn);
-      }
+        if (condition.isEqualTo != null) {
+          data = data.where(condition.field, isEqualTo: condition.isEqualTo);
+        }
 
-      if (condition != null) {
-        data = data.where(
-          condition.field,
-          arrayContains: condition.arrayContains,
-        );
+        if (condition.isLessThan != null) {
+          data = data.where(condition.field, isLessThan: condition.isLessThan);
+        }
+
+        if (condition.isGreaterThan != null) {
+          data = data.where(
+            condition.field,
+            isGreaterThan: condition.isGreaterThan,
+          );
+        }
+
+        if (condition.whereIn != null) {
+          data = data.where(condition.field, whereIn: condition.whereIn);
+        }
+
+        if (condition.arrayContains != null) {
+          data = data.where(
+            condition.field,
+            arrayContains: condition.arrayContains,
+          );
+        }
       }
 
       final order = query.order;
@@ -161,10 +186,85 @@ class FirestoreService implements DatabaseService {
     try {
       final doc = await _firestore.collection(path).doc(documentId).get();
       return doc.data();
-    } on CustomException {
+    } catch (e) {
       throw CustomException(
         exceptionMeassge: LocaleKeys.database_messages_getData.tr(),
       );
     }
+  }
+
+  @override
+  Future<dynamic> getQueryData({
+    required String path,
+    required QueryParams query,
+  }) async {
+    try {
+      Query<Map<String, dynamic>> data = _firestore.collection(path);
+      if (query.conditions != null) {
+        for (var condition in query.conditions!) {
+          if (condition.isGreaterThanOrEqualTo != null &&
+              condition.isLessThanOrEqualTo != null) {
+            data = data
+                .where(
+                  condition.field,
+                  isGreaterThanOrEqualTo: condition.isGreaterThanOrEqualTo,
+                )
+                .where(
+                  condition.field,
+                  isLessThanOrEqualTo: condition.isLessThanOrEqualTo,
+                );
+          }
+
+          if (condition.isEqualTo != null) {
+            data = data.where(condition.field, isEqualTo: condition.isEqualTo);
+          }
+
+          if (condition.isLessThan != null) {
+            data = data.where(
+              condition.field,
+              isLessThan: condition.isLessThan,
+            );
+          }
+
+          if (condition.isGreaterThan != null) {
+            data = data.where(
+              condition.field,
+              isGreaterThan: condition.isGreaterThan,
+            );
+          }
+
+          if (condition.whereIn != null) {
+            data = data.where(condition.field, whereIn: condition.whereIn);
+          }
+
+          if (condition.arrayContains != null) {
+            data = data.where(
+              condition.field,
+              arrayContains: condition.arrayContains,
+            );
+          }
+        }
+      }
+
+      var order = query.order;
+
+      if (order != null) {
+        data = data.orderBy(order.field, descending: order.descending);
+      }
+
+      var result = await data.get();
+      return result.docs.map((doc) => doc.data()).toList().first;
+    } catch (e) {
+      throw CustomException(exceptionMeassge: "حدث خطأ ما");
+    }
+  }
+
+  @override
+  Future<bool> checkIfDataExists({
+    required String path,
+    required String documentId,
+  }) async {
+    final doc = await _firestore.collection(path).doc(documentId).get();
+    return doc.exists;
   }
 }

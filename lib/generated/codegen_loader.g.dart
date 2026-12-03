@@ -57,7 +57,9 @@ class CodegenLoader extends AssetLoader{
       "featuredProducts": "إضافة المنتجات المميزة",
       "featuredProductsDescription": "رفع وتحديث بانرات العروض المميزة في الصفحة الرئيسية",
       "sendNotification": "إرسال إشعار ترويجي",
-      "sendNotificationDescription": "إرسال رسائل وحملات تسويقية وتنبيهات لجميع المستخدمين"
+      "sendNotificationDescription": "إرسال رسائل وحملات تسويقية وتنبيهات لجميع المستخدمين",
+      "manageAdmins": "إدارة المسؤولين",
+      "manageAdminsDescription": "ترقية المستخدمين عبر البريد الإلكتروني ومنحهم صلاحيات المسؤول"
     },
     "signOut": "تسجيل الخروج من لوحة التحكم",
     "signOutDialog": {
@@ -211,6 +213,38 @@ class CodegenLoader extends AssetLoader{
       "getData": "تعذر جلب البيانات من التخزين الآمن",
       "saveData": "تعذر حفظ البيانات في التخزين الآمن"
     }
+  },
+  "manageAdmins": {
+    "title": "إدارة المسؤولين",
+    "promoteUser": {
+      "title": "ترقية مستخدم عبر البريد الإلكتروني",
+      "description": "أدخل بريد مستخدم مسجل للبحث عن حسابه ومنحه صلاحيات المسؤول",
+      "paste": "لصق",
+      "verificationNote": "سيتم التحقق من الحساب قبل إنشاء سجل الصلاحيات",
+      "searchAndPromote": "البحث والترقية إلى مسؤول"
+    },
+    "currentAdmins": {
+      "title": "عرض قائمة المسؤولين الحاليين",
+      "description": "استعراض الحسابات التي لديها صلاحيات المسؤول (العدد: {count})"
+    },
+    "adminsList": {
+      "title": "قائمة المسؤولين الحاليين",
+      "count": "{count} مسؤولين",
+      "activeAccounts": "الحسابات النشطة",
+      "fullAccess": "صلاحية كاملة",
+      "empty": "لا يوجد مسؤولون حتى الآن",
+      "userAdded": "تمت إضافة المسؤول بنجاح",
+      "userAlreadyAdmin": "هذا المستخدم مسؤول بالفعل"
+    },
+    "resultsTitle": "نتائج البحث والتحقق",
+    "previewStates": "حالات توضيحية",
+    "userId": "معرّف المستخدم: {id}",
+    "userFound": "تم العثور على المستخدم",
+    "userNotFound": "لم يتم العثور على مستخدم بهذا البريد الإلكتروني",
+    "confirmPromotion": "تأكيد ترقية المستخدم إلى مسؤول",
+    "messages": {
+      "checkAdminPermissions": "حدث خطأ أثناء التحقق من صلاحيات المستخدم"
+    }
   }
 };
 static const Map<String,dynamic> _en = {
@@ -256,7 +290,9 @@ static const Map<String,dynamic> _en = {
       "featuredProducts": "Featured Products",
       "featuredProductsDescription": "Update promotional banners on the homepage",
       "sendNotification": "Send Promotional Notification",
-      "sendNotificationDescription": "Send marketing messages and alerts to all users"
+      "sendNotificationDescription": "Send marketing messages and alerts to all users",
+      "manageAdmins": "Manage Admins",
+      "manageAdminsDescription": "Promote users by email and grant them admin permissions"
     },
     "signOut": "Sign out of the dashboard",
     "signOutDialog": {
@@ -409,6 +445,38 @@ static const Map<String,dynamic> _en = {
       "deleteData": "Unable to delete data from secure storage",
       "getData": "Unable to retrieve data from secure storage",
       "saveData": "Unable to save data to secure storage"
+    }
+  },
+  "manageAdmins": {
+    "title": "Manage Admins",
+    "promoteUser": {
+      "title": "Promote a User by Email",
+      "description": "Enter a registered user's email to find their account and grant admin access",
+      "paste": "Paste",
+      "verificationNote": "The account will be verified before an admin permission record is created",
+      "searchAndPromote": "Find and Promote to Admin"
+    },
+    "currentAdmins": {
+      "title": "View Current Admins",
+      "description": "Browse accounts with admin permissions ({count} admins)"
+    },
+    "adminsList": {
+      "title": "Current Admins",
+      "count": "{count} admins",
+      "activeAccounts": "Active Accounts",
+      "fullAccess": "Full Access",
+      "empty": "There are no admins yet",
+      "userAdded": "Admin added successfully",
+      "userAlreadyAdmin": "This user is already an admin"
+    },
+    "resultsTitle": "Search and Verification Results",
+    "previewStates": "Preview States",
+    "userId": "User ID: {id}",
+    "userFound": "User Found",
+    "userNotFound": "No user was found with this email address",
+    "confirmPromotion": "Confirm User Promotion to Admin",
+    "messages": {
+      "checkAdminPermissions": "An error occurred while checking the user's admin permissions"
     }
   }
 };

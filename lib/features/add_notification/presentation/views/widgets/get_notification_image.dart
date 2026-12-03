@@ -68,9 +68,8 @@ class GetNotificationImage extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 LocaleKeys.addNotification_selectImage.tr(),
-                style: AppStyles.textStyle13Bold.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
+                style: AppStyles.textStyle13Bold
+                  ..copyWith(color: context.colorScheme.onSurfaceVariant),
               ),
             ],
           );

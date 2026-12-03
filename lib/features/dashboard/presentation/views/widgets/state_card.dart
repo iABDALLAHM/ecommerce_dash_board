@@ -42,8 +42,7 @@ class StateCard extends StatelessWidget {
                   child: Text(
                     maxLines: 2,
                     title,
-                    style: TextStyle(
-                      overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
                       color: context.colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -65,12 +64,7 @@ class StateCard extends StatelessWidget {
             Text(
               maxLines: 1,
               subTitle.length > 2 ? "99+" : subTitle,
-              style: TextStyle(
-                overflow: TextOverflow.ellipsis,
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-                color: context.colorScheme.onSurface,
-              ),
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
           ],
         ),

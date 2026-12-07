@@ -149,9 +149,8 @@ class _OrderCardState extends State<OrderCard> {
                 Expanded(
                   child: OrderDetails(
                     title: LocaleKeys.orders_cashPayment.tr(),
-                    subTitle: widget.orderAndUserEntity.orderEntity.payWithCash
-                        ? LocaleKeys.orders_payment_cash.tr()
-                        : LocaleKeys.orders_payment_notCash.tr(),
+                    // TODO: create a translation for payment method!
+                    subTitle: "LocaleKeys.orders_payment_notCash.tr()",
                   ),
                 ),
                 const SizedBox(width: 8),

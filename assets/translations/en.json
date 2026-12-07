@@ -104,7 +104,7 @@
     "userId": "User ID",
     "orderNumber": "Order Number",
     "totalPrice": "Total Price",
-    "cashPayment": "Cash Payment",
+    "cashPayment": "Payment Method",
     "orderDate": "Order Date",
     "items": "Items Ordered",
     "totalValue": "{amount} {currency}",

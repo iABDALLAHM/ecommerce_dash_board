@@ -104,7 +104,7 @@
     "userId": "معرّف المستخدم",
     "orderNumber": "رقم الطلب",
     "totalPrice": "السعر الإجمالي",
-    "cashPayment": "الدفع نقداً",
+    "cashPayment": "وسيلة الدفع",
     "orderDate": "تاريخ الطلب",
     "items": "المنتجات المطلوبة",
     "totalValue": "{amount} {currency}",

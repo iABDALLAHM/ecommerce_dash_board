@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/features/manage_admins/domain/repositories/entities/admin_entity/admin_entity.dart';
 import 'package:ecommerce_dash_board/features/manage_admins/presentation/views/widgets/admin_badge.dart';
@@ -35,7 +36,24 @@ class AdminCard extends StatelessWidget {
                 width: 1.5,
               ),
             ),
-            child: ClipOval(child: Image.network(adminEntity.userImage)),
+            child: ClipOval(
+              child: CachedNetworkImage(
+                imageUrl: adminEntity.userImage,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Center(
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: colorScheme.primary,
+                    ),
+                  ),
+                ),
+                errorWidget: (context, url, error) =>
+                    Icon(Icons.person, color: colorScheme.primary),
+              ),
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

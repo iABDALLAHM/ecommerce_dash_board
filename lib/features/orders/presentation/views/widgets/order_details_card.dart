@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/features/orders/domain/entities/cart_item_entity/cart_item_entity.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -36,11 +37,25 @@ class OrderDetailsCard extends StatelessWidget {
               ),
             ),
             child: ClipOval(
-              child: Image.network(
+              child: CachedNetworkImage(
+                imageUrl: cartItemEntity.productEntity.productImage,
                 fit: BoxFit.cover,
-                cartItemEntity.productEntity.productImage,
                 width: 40,
                 height: 40,
+                placeholder: (context, url) => Center(
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: context.colorScheme.primary,
+                    ),
+                  ),
+                ),
+                errorWidget: (context, url, error) => Icon(
+                  Icons.broken_image_outlined,
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),

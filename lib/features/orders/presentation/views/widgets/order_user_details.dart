@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
 import 'package:ecommerce_dash_board/core/entities/user_entity/user_entity.dart';
 import 'package:ecommerce_dash_board/generated/locale_keys.g.dart';
@@ -27,12 +28,22 @@ class OrderUserDetails extends StatelessWidget {
               backgroundColor: context.colorScheme.outlineVariant,
               radius: 28,
               child: ClipOval(
-                child: Image.network(
-                  userEntity.userImage,
+                child: CachedNetworkImage(
+                  imageUrl: userEntity.userImage,
                   width: 56,
                   height: 56,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
+                  placeholder: (context, url) => Center(
+                    child: SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: context.colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) =>
                       Icon(Icons.person, color: context.colorScheme.primary),
                 ),
               ),

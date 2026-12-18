@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_dash_board/core/cubits/get_user_data_cubit/get_user_data_state.dart';
 import 'package:ecommerce_dash_board/core/utils/app_colors.dart';
@@ -25,9 +26,14 @@ class CustomAdminImage extends StatelessWidget {
           if (state is SuccessGetUserDataState) {
             return FittedBox(
               fit: BoxFit.scaleDown,
-              child: Image.network(
-                state.userEntity.userImage,
-                errorBuilder: (context, error, stackTrace) =>
+              child: CachedNetworkImage(
+                imageUrl: state.userEntity.userImage,
+                placeholder: (context, url) => const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                errorWidget: (context, url, error) =>
                     const Icon(Icons.person, color: Color(0xff059669)),
               ),
             );

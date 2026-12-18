@@ -101,42 +101,44 @@ class OrderStatusSelector extends StatelessWidget {
           );
         }).toList();
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
-          color: style.backgroundColor,
-          borderRadius: BorderRadius.circular(50),
-          border: Border.all(color: style.borderColor, width: 1.2),
-        ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: style.dotColor,
-                  shape: BoxShape.circle,
+      child: Flexible(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: style.backgroundColor,
+            borderRadius: BorderRadius.circular(50),
+            border: Border.all(color: style.borderColor, width: 1.2),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: style.dotColor,
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                LocaleKeys.orders_status_current.tr(
-                  namedArgs: {'status': _localizedStatus(currentStatus)},
+                const SizedBox(width: 8),
+                Text(
+                  LocaleKeys.orders_status_current.tr(
+                    namedArgs: {'status': _localizedStatus(currentStatus)},
+                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(color: style.textColor),
                 ),
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge?.copyWith(color: style.textColor),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                Icons.keyboard_arrow_down_rounded,
-                size: 20,
-                color: style.textColor,
-              ),
-            ],
+                const SizedBox(width: 8),
+                Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  size: 20,
+                  color: style.textColor,
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -30,7 +30,6 @@ class _OrderCardState extends State<OrderCard> {
 
   @override
   Widget build(BuildContext context) {
-    var width = MediaQuery.of(context).size.width;
     return Container(
       margin: EdgeInsets.only(bottom: 10),
       padding: EdgeInsets.all(17),
@@ -44,8 +43,8 @@ class _OrderCardState extends State<OrderCard> {
         children: [
           SizedBox(
             width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               spacing: 8,
               children: [
                 Text(
@@ -54,27 +53,35 @@ class _OrderCardState extends State<OrderCard> {
                     color: context.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(width: 10),
-                width < 390
-                    ? Align(
-                        alignment: AlignmentGeometry.centerRight,
-                        child: OrderStatusSelector(
-                          orderEntity: widget.orderAndUserEntity.orderEntity,
-                          currentStatus: currentStatus,
-                          onStatusChanged: (value) {
-                            currentStatus = value;
-                            setState(() {});
-                          },
-                        ),
-                      )
-                    : OrderStatusSelector(
-                        orderEntity: widget.orderAndUserEntity.orderEntity,
-                        currentStatus: currentStatus,
-                        onStatusChanged: (value) {
-                          currentStatus = value;
-                          setState(() {});
-                        },
-                      ),
+                const SizedBox(width: 5),
+                // width < 390
+                //     ? Align(
+                //         alignment: AlignmentGeometry.centerRight,
+                //         child: OrderStatusSelector(
+                //           orderEntity: widget.orderAndUserEntity.orderEntity,
+                //           currentStatus: currentStatus,
+                //           onStatusChanged: (value) {
+                //             currentStatus = value;
+                //             setState(() {});
+                //           },
+                //         ),
+                //       )
+                //     : OrderStatusSelector(
+                //         orderEntity: widget.orderAndUserEntity.orderEntity,
+                //         currentStatus: currentStatus,
+                //         onStatusChanged: (value) {
+                //           currentStatus = value;
+                //           setState(() {});
+                //         },
+                //       ),
+                OrderStatusSelector(
+                  orderEntity: widget.orderAndUserEntity.orderEntity,
+                  currentStatus: currentStatus,
+                  onStatusChanged: (value) {
+                    currentStatus = value;
+                    setState(() {});
+                  },
+                ),
               ],
             ),
           ),

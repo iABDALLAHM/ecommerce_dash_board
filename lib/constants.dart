@@ -8,3 +8,8 @@ const String kDefaultUserImageUrl =
 const kUserId = "userId";
 
 const String kFontFamily = "Cairo";
+
+const String arabicLanguageCode = "ar";
+
+const String englishLanguageCode = "er";
+

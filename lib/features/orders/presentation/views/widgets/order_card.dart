@@ -41,49 +41,25 @@ class _OrderCardState extends State<OrderCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              spacing: 8,
-              children: [
-                Text(
-                  LocaleKeys.orders_statusLabel.tr(),
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
-                  ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                LocaleKeys.orders_statusLabel.tr(),
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
                 ),
-                const SizedBox(width: 5),
-                // width < 390
-                //     ? Align(
-                //         alignment: AlignmentGeometry.centerRight,
-                //         child: OrderStatusSelector(
-                //           orderEntity: widget.orderAndUserEntity.orderEntity,
-                //           currentStatus: currentStatus,
-                //           onStatusChanged: (value) {
-                //             currentStatus = value;
-                //             setState(() {});
-                //           },
-                //         ),
-                //       )
-                //     : OrderStatusSelector(
-                //         orderEntity: widget.orderAndUserEntity.orderEntity,
-                //         currentStatus: currentStatus,
-                //         onStatusChanged: (value) {
-                //           currentStatus = value;
-                //           setState(() {});
-                //         },
-                //       ),
-                OrderStatusSelector(
-                  orderEntity: widget.orderAndUserEntity.orderEntity,
-                  currentStatus: currentStatus,
-                  onStatusChanged: (value) {
-                    currentStatus = value;
-                    setState(() {});
-                  },
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 5),
+              OrderStatusSelector(
+                orderEntity: widget.orderAndUserEntity.orderEntity,
+                currentStatus: currentStatus,
+                onStatusChanged: (value) {
+                  currentStatus = value;
+                  setState(() {});
+                },
+              ),
+            ],
           ),
           Divider(color: context.colorScheme.surfaceContainer),
           const SizedBox(height: 14),

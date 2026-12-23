@@ -21,7 +21,9 @@ class AddFeaturedProductCubit extends Cubit<AddFeaturedProductState> {
   final FeaturedProductsRepository _featuredProductRepository;
   final ImagesRepository _imagesRepo;
 
-  Future addFeaturedProduct({required FeaturedProductEntity product}) async {
+  Future<void> addFeaturedProduct({
+    required FeaturedProductEntity product,
+  }) async {
     emit(LoadingAddFeaturedProductState());
 
     var response = await _imagesRepo.uploadImage(

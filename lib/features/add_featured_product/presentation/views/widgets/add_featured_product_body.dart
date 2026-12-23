@@ -23,6 +23,7 @@ class AddFeaturedProductBody extends StatefulWidget {
 
 class _AddFeaturedProductBodyState extends State<AddFeaturedProductBody> {
   String? featuredProductImage;
+
   @override
   Widget build(BuildContext context) {
     return AddFeaturedProductBlocListener(
@@ -84,10 +85,16 @@ class _AddFeaturedProductBodyState extends State<AddFeaturedProductBody> {
                           );
                         }
                       },
-                      icon: Icon(Icons.check_rounded),
-                      label: Text(
-                        LocaleKeys.addFeaturedProduct_publishButton.tr(),
-                        style: AppStyles.textStyle16Bold,
+                      icon: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Icon(Icons.check_rounded),
+                      ),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          LocaleKeys.addFeaturedProduct_publishButton.tr(),
+                          style: AppStyles.textStyle16Bold,
+                        ),
                       ),
                     ),
                   ),

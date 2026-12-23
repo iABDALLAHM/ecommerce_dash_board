@@ -168,6 +168,9 @@ abstract class  LocaleKeys {
   static const addNotification_imageOptional = 'addNotification.imageOptional';
   static const addNotification_selectImage = 'addNotification.selectImage';
   static const addNotification_sendButton = 'addNotification.sendButton';
+  static const addNotification_messages_imageRequired = 'addNotification.messages.imageRequired';
+  static const addNotification_messages_success = 'addNotification.messages.success';
+  static const addNotification_messages = 'addNotification.messages';
   static const addNotification = 'addNotification';
   static const splash_title = 'splash.title';
   static const splash_adminPortal = 'splash.adminPortal';

@@ -17,7 +17,9 @@ class AddNotificationCubit extends Cubit<AddNotificationStates> {
   final NotificationRepository notificationRepo;
   final ImagesRepository imagesRepo;
 
-  Future addNotification({required NotificationEntity notification}) async {
+  Future<void> addNotification({
+    required NotificationEntity notification,
+  }) async {
     emit(LoadingAddNotificationState());
     var response = await imagesRepo.uploadImage(
       file: File(notification.notificationImage),

@@ -185,7 +185,11 @@
     "messageHint": "Enjoy up to {discount}% off a handpicked selection of fresh fruit. Order now and get it delivered in {minutes} minutes!",
     "imageOptional": "Notification Image (Optional)",
     "selectImage": "Tap to upload a promotional image",
-    "sendButton": "Send Notification Now"
+    "sendButton": "Send Notification Now",
+    "messages": {
+      "imageRequired": "Please attach an image to the notification",
+      "success": "Notification published successfully"
+    }
   },
   "splash": {
     "title": "Admin Dashboard",

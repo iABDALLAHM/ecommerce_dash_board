@@ -21,8 +21,7 @@ class NotificationRepositoryImplementation implements NotificationRepository {
     required NotificationEntity notification,
   }) async {
     try {
-      await databaseService.addSingleData(
-        documentId: notification.notificationId,
+      await databaseService.addData(
         path: BackendEndPoints.notificationsCollection,
         data: NotificationModel.fromEntity(
           notificationEntity: notification,

@@ -201,7 +201,11 @@ class CodegenLoader extends AssetLoader{
     "messageHint": "استمتع بخصم يصل إلى {discount}% على تشكيلة مختارة من الفواكه الطازجة. اطلب الآن واستلم طلبك خلال {minutes} دقيقة!",
     "imageOptional": "صورة مرفقة بالإشعار (اختيارية)",
     "selectImage": "اضغط لرفع صورة ترويجية",
-    "sendButton": "إرسال الإشعار الآن"
+    "sendButton": "إرسال الإشعار الآن",
+    "messages": {
+      "imageRequired": "يرجى إرفاق صورة مع الإشعار",
+      "success": "تم نشر الإشعار بنجاح"
+    }
   },
   "splash": {
     "title": "لوحة الإدارة",
@@ -434,7 +438,11 @@ static const Map<String,dynamic> _en = {
     "messageHint": "Enjoy up to {discount}% off a handpicked selection of fresh fruit. Order now and get it delivered in {minutes} minutes!",
     "imageOptional": "Notification Image (Optional)",
     "selectImage": "Tap to upload a promotional image",
-    "sendButton": "Send Notification Now"
+    "sendButton": "Send Notification Now",
+    "messages": {
+      "imageRequired": "Please attach an image to the notification",
+      "success": "Notification published successfully"
+    }
   },
   "splash": {
     "title": "Admin Dashboard",
